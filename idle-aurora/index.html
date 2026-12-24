@@ -1,4 +1,4 @@
-<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Idle Aurora RPG · v0.0.4</title>
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Idle Aurora RPG · v0.0.5</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#131427;color:#fffbec;font:14px system-ui;--gold:#ffda91;--edge:#b4946980;--mint:#84efd0}#world{width:100%;height:100%;position:fixed;inset:0;image-rendering:pixelated}main{position:absolute;inset:0;pointer-events:none;background:linear-gradient(#100e2840,transparent 25%,transparent 70%,#0f0d2385)}main>*{pointer-events:auto}button,input{font:inherit;color:inherit}button{border:1px solid var(--edge);border-radius:8px;background:#343049;padding:9px;cursor:pointer;font-weight:600}button:hover:enabled{background:#4d4262;border-color:var(--gold)}button:disabled{opacity:.53;cursor:default}button:active:enabled{transform:translateY(1px)}
 .panel,dialog{background:linear-gradient(130deg,#26273ef7,#111323f5);border:1px solid #cfa878a1;border-radius:13px;box-shadow:0 5px 15px #08071750,inset 0 0 0 3px #1011239c,inset 0 0 0 4px #d8ae5c24;padding:15px;color:inherit}aside{width:246px;position:absolute;top:18px;left:18px}aside:last-of-type{left:auto;right:18px;width:263px}article+article{margin-top:9px}
@@ -81,14 +81,23 @@ body:not(.town) #citySide{display:none}
 .town #money{display:block}.town #power{display:none}
 }
 @media(max-width:759px) and (max-height:764px){.town #feed{display:none}}
+.petCard,.nest5{display:flex;align-items:center;gap:10px;background:linear-gradient(105deg,#233e6f,#15284f);border:1px solid #496394;border-radius:9px;margin:10px 0;padding:10px}
+.petCard>div,.nest5>div{flex:1;min-width:0}.petCard small,.nest5 small{display:block;line-height:1.45;margin:4px 0}.petCard .meter{height:6px}
+.petCard button{font-size:12px;padding:8px}.petCard button:enabled{color:#ffdf8f}.petIcon{width:64px;height:64px;object-fit:contain;background:radial-gradient(#749ad18c,transparent 72%)}
+.nest5{background:linear-gradient(110deg,#272764,#143862);border-color:#d3af6e;margin-bottom:17px}.nest5 .petIcon{width:104px;height:104px}
+#modal:has(.petCard){width:min(505px,95vw)}.alert5{position:relative}.place.alert5{position:absolute}
+nav .alert5:after,.place.alert5:before{content:"";position:absolute;width:9px;height:9px;background:#ffcb3d;box-shadow:0 0 7px #ffbe35;border:1px solid #fff4ab;border-radius:50%;top:3px;right:3px;display:block;margin:0}
+#eggStatus{display:block;margin-top:7px;color:#f6d598;font-size:11px}
+@media(max-width:600px){.petCard{gap:6px;padding:7px}.petIcon{width:44px;height:48px}.nest5 .petIcon{width:72px;height:72px}#modal{padding:14px}.petCard button{padding:5px;max-width:70px}.petCard small{font-size:11px}}
+@media(max-height:600px){#eggStatus{display:none}}
 </style>
 <canvas id="world"></canvas>
 <main><div id="services" hidden></div><div class="panel" id="citySide"><small id="count"></small><button class="groupBtn" onclick="openTab(6)">Reunir party</button><button id="headOut" class="primary" onclick="openTab(2)">Ir à caça</button></div><button id="tradeNews" hidden onclick="openTab(9)">Proposta de troca · Ver</button>
 <header><h1>IDLE AURORA RPG</h1><div id="area"></div></header>
 <aside><article class="panel"><div class="row"><canvas class="portrait" id="avatar"></canvas><div><div class="tag" id="role"></div><h3 id="who"></h3><small id="gear"></small></div></div>
 <div id="meters"></div><div id="money"><hr><div class="pair"><b class="coin" id="coins"></b><small id="power"></small></div></div></article>
-<article class="panel" id="buddy"><div class="row"><canvas class="portrait" id="wolf"></canvas><div><div class="tag">Companheiro</div><h3 id="pet"></h3><small>Lobo lunar</small></div></div><div id="bond"></div><button id="more" onclick="openTab(1)">Ver companheiro ›</button></article><div id="team"></div></aside>
-<aside><article class="panel"><div class="pair"><span class="tag">Caça</span><small id="state"></small></div><hr><div class="row"><canvas class="portrait" id="mob"></canvas><div><h3 id="foe"></h3><small id="info"></small></div></div><div id="target"></div><button class="primary" id="run" onclick="toggle()"></button></article>
+<article class="panel" id="buddy"><div class="row"><canvas class="portrait" id="wolf"></canvas><div><div class="tag">Companheiro</div><h3 id="pet"></h3><small id="type5">Lobo lunar</small></div></div><div id="bond"></div><button id="more" onclick="openTab(1)">Ver companheiro ›</button></article><div id="team"></div></aside>
+<aside><article class="panel"><div class="pair"><span class="tag">Caça</span><small id="state"></small></div><hr><div class="row"><canvas class="portrait" id="mob"></canvas><div><h3 id="foe"></h3><small id="info"></small></div></div><div id="target"></div><small id="eggStatus"></small><button class="primary" id="run" onclick="toggle()"></button></article>
 <article class="panel rates"><div class="pair"><span class="tag">Sessão</span><small id="clock"></small></div><div id="rates"></div><div class="optional"><hr><div class="tag">Últimos ganhos</div><div id="journal"></div></div></article></aside>
 <div id="feed"></div><nav class="panel" id="dock"></nav><div id="version"></div><div class="panel" id="toast" hidden></div></main>
 <dialog id="modal"><div class="pair"><h2 id="title"></h2><button aria-label="Fechar" onclick="modal.close()">✕</button></div><hr><section id="body"></section></dialog>
@@ -144,7 +153,7 @@ function paint(ctx,i,height,flip=false){
 }
 function portrait(id,k){
  let v=$(id);v.width=v.height=144;let h=v.getContext('2d'),i=k===0?faceOf(s.weapon):k===1?5:s.area+6;
- const close=i<5||i===8;
+ if(k===1){h.translate(72,141);paintPet(h,petFrame(s.activePet),121);return}const close=i<5||i===8;
  h.translate(i===0?63:72,close?207:141);paint(h,i,close?204:133)
 }
 function hero(a,co,si){
@@ -205,7 +214,7 @@ function approach(dt){
  return walk
 }
 function snapshot(){
- return {slot,town:s.town,visitor,trade:offer?[offer.id,offer.to,offer.out,offer.get,offer.mode].join("."):"",no:rejected,x:me.x,y:me.y,angle:me.angle,walk:walk&&s.run,target,enemy:s.enemy,hp:s.hp,lvl:s.lvl,area:s.area,name:s.name,weapon:s.weapon,job:!!s.classId,ha:heroAnim,pa:petAnim,ea:enemyAnim,run:s.run}
+ return {slot,petId:petFrame(s.activePet),town:s.town,visitor,trade:offer?[offer.id,offer.to,offer.out,offer.get,offer.mode].join("."):"",no:rejected,x:me.x,y:me.y,angle:me.angle,walk:walk&&s.run,target,enemy:s.enemy,hp:s.hp,lvl:s.lvl,area:s.area,name:s.name,weapon:s.weapon,job:!!s.classId,ha:heroAnim,pa:petAnim,ea:enemyAnim,run:s.run}
 }
 function caption(x,y,text,color,size=12){
  g.fillStyle=color;g.strokeStyle='#142539';g.lineWidth=3;g.font='bold '+size+'px system-ui';g.textAlign='center';g.strokeText(text,x,y);g.fillText(text,x,y)
@@ -226,7 +235,7 @@ function draw(){
  const leap=Math.sin(a.pa/.35*Math.PI)*.75;
  let px=a.x-39*co+si*20,py=a.y-29*si+19;
  if(friends.length>1){px=a.x+40*Math.sign(co);py=a.y+23}
- layer(px+(tx-px)*leap,py+(ty-py)*leap,1,()=>{g.save();g.translate(0,-leap*10);paint(g,5,40,co<0);g.restore()});
+ layer(px+(tx-px)*leap,py+(ty-py)*leap,1,()=>{g.save();g.translate(0,-leap*10);paintPet(g,a.petId,a.petId>=6?46:40,co<0);g.restore()});
  layer(x,y,1,()=>{
  hero(a,co,si);
  bar(0,-88,a.hp/(90+20*a.lvl),local?'#72f5b0':'#78dfff');caption(0,-92,a.name,local?'#fff7c2':'#bcf0ff');
@@ -245,21 +254,123 @@ const KEY='idleAuroraRPG.save.v1',zones=[
 const weapons={sword:['Espada','Espadachim',1,1],bow:['Arco','Arqueiro',.8,.74],staff:['Cajado','Mago',1.42,1.38]};
 let s={name:'Aventureiro',lvl:1,xp:0,hp:110,pl:1,px:0,area:0,weapon:'sword',classId:null,gold:0,rank:0,items:[0,0,0],wins:[0,0,0],enemy:62,run:true};
 try{Object.assign(s,JSON.parse(localStorage.getItem(KEY)))}catch{}
-const current=k=>k==='cape'||k==='armor'&&s.rank>=3, maxHP=()=>90+20*s.lvl,need=()=>80*s.lvl,atk=()=>Math.round((10+3*s.lvl+4*s.rank)*weapons[s.weapon][2]*(s.classId?1.25:1)),petAtk=()=>4+s.pl*2;
+const bestiary=[
+ {name:'Lúmen',kind:'Lobo lunar',power:'Ataca a cada 1,3 s.'},
+ {name:'Flora',kind:'Slime floral',adult:'Rainha do bosque',egg:'Ovo de jade',rate:12,limit:10,goal:5,power:'Recupera mais 6% da vida máxima a cada vitória.'},
+ {name:'Íris',kind:'Coruja astral',adult:'Guardiã da lua',egg:'Ovo da lua',rate:8,limit:15,goal:8,power:'Concede 15% de EXP extra ao herói e ao pet ativo.'},
+ {name:'Brasa',kind:'Dragão rubro',adult:'Dragão de magma',egg:'Ovo de magma',rate:5,limit:20,goal:12,power:'Causa 40% a mais de dano nos próprios ataques.'}
+];
+const petSheet=new Image(),sprites5=[[87,29,272,362],[478,60,292,333],[887,60,290,331],[60,450,314,319],[458,441,321,322],[840,425,365,340],[8,822,403,390],[414,812,396,399],[812,801,438,419]];
+petSheet.src='pets-005.webp';
+petSheet.onload=()=>{if(atlas.naturalWidth){portrait('wolf',1);fillMedals()}};
+petSheet.onerror=()=>notice('Não foi possível carregar as artes dos pets.');
+// Convert the existing wolf progress once. Prior hunts count toward the first guaranteed egg.
+if(!s.stable){
+ s.stable=[{level:s.pl,exp:s.px},null,null,null];s.activePet=0;s.nest=null;
+ s.eggs=s.wins.map((v,i)=>+(v>=bestiary[i+1].limit));
+ s.pity=s.wins.map((v,i)=>s.eggs[i]?0:v);
+}
+const active=()=>bestiary[s.activePet];
+function petFrame(i){return i?i+2+(s.stable[i]?.level>=10?3:0):-1}
+function petType(i){return petFrame(i)>=6?bestiary[i].adult:bestiary[i].kind}
+function petDamage(i){let p=s.stable[i];return Math.round((4+p.level*2)*(i===3?1.4:1)*(petFrame(i)>=6?1.2:1))}
+function paintPet(ctx,id,height,flip=false){
+ if(!Number.isInteger(id)||id<0||id>8||!petSheet.naturalWidth)return paint(ctx,5,height,flip);
+ const [x,y,w,h]=sprites5[id],k=petSheet.naturalWidth/1254,width=height*w/h;
+ ctx.save();ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';if(flip)ctx.scale(-1,1);
+ ctx.drawImage(petSheet,x*k,y*k,w*k,h*k,-width/2,-height,width,height);ctx.restore()
+}
+
+function medallion(i){return '<canvas width="160" height="160" class="petIcon" data-frame="'+i+'"></canvas>'}
+function fillMedals(){
+ document.querySelectorAll('canvas[data-frame]').forEach(cv=>{
+ const i=+cv.dataset.frame,h=cv.getContext('2d');h.setTransform(1,0,0,1,0,0);h.clearRect(0,0,160,160);h.translate(80,147);paintPet(h,i,i<3&&i>=0?133:116)
+ })
+}
+function syncActive(){const p=s.stable[s.activePet];s.pl=p.level;s.px=p.exp}
+function petXP(i,amount){
+ const p=s.stable[i],before=petFrame(i);p.exp+=amount;
+ while(p.exp>=60*p.level){p.exp-=60*p.level;p.level++}
+ if(s.activePet===i){syncActive();if(petFrame(i)!==before)portrait('wolf',1)}
+ if(before!==petFrame(i))notice(bestiary[i].name+' evoluiu! '+petType(i))
+}
+function adopt(i){
+ if(!s.stable[i]||s.activePet===i)return;
+ s.activePet=i;syncActive();petAnim=0;petCD=1.15;refresh()
+}
+function incubate(i){
+ if(!s.town||s.nest||s.eggs[i-1]<1||s.stable[i])return;
+ s.eggs[i-1]--;s.nest={i,n:0};refresh()
+}
+function ready(){return s.nest&&s.nest.n>=bestiary[s.nest.i].goal}
+function hatch(){
+ if(!s.town||!ready())return;
+ const {i}=s.nest;s.nest=null;s.stable[i]={level:1,exp:0};
+ adopt(i);openTab(1)
+}
+function train(i){
+ if(!s.town||!s.stable[i]||!s.eggs[i-1])return;
+ s.eggs[i-1]--;petXP(i,60*s.stable[i].level);refresh()
+}
+function huntPets(i,exp){
+ petXP(s.activePet,exp);
+ const b=bestiary[i+1];s.pity[i]++;
+ if(s.pity[i]>=b.limit||Math.random()*100<b.rate){
+  s.pity[i]=0;s.eggs[i]++;notice('Você encontrou um '+b.egg.toLowerCase()+'!');logs.unshift('◆ '+b.egg);logs.length=Math.min(logs.length,3)
+ }
+ if(s.nest&&!ready()){
+  s.nest.n++;if(ready())notice('O ovo está pronto! Visite a incubadora em Aurora.')
+ }
+}
+function eggLine(i){
+ const b=bestiary[i+1];return b.egg+' · '+b.rate+'% · garantido em até '+(b.limit-s.pity[i])+' vitória(s)'
+}
+function nestLine(){
+ if(!s.nest)return '';
+ const b=bestiary[s.nest.i];return ready()?'Pronto para eclodir':b.egg+' · '+s.nest.n+'/'+b.goal
+}
+function petCard(frame,title,sub,action=''){
+ return '<div class="petCard">'+medallion(frame)+'<div><strong>'+title+'</strong><small>'+sub+'</small></div>'+action+'</div>'
+}
+function nestView(){
+ const n=s.nest,b=n&&bestiary[n.i];
+ let top=n?'<div class="nest5">'+medallion(n.i-1)+'<div><div class="tag">'+b.egg+'</div>'+meter('Vitórias',n.n,b.goal,'pet')+(ready()?'<button class="primary" onclick="hatch()">Eclodir e equipar</button>':btn('Escolher caça','openTab(2)'))+'</div></div>':'<div class="nest5">'+medallion(1)+'<div><h2>Estufa lunar</h2><small>Escolha um ovo e vença caçadas em qualquer região. Volte aqui para conhecer seu pet.</small></div></div>';
+ return top+'<div class="tag">Seus ovos</div>'+s.eggs.map((count,j)=>{
+ const i=j+1,t=bestiary[i],owned=s.stable[i];
+ let a=owned?btn('Treinar +1 nv.','train('+i+')',!count):btn('Incubar','incubate('+i+')',!!n||!count);
+ return petCard(j,t.egg+' × '+count,zones[j][0]+'<br>'+t.name+' · '+(owned?'Nv. '+owned.level:t.goal+' vitórias para eclodir'),a)
+ }).join('')+'<p class="muted">Cada ovo repetido pode ser usado para treinar o pet da mesma espécie em um nível.</p>'+btn('Coleção','openTab(1)')+' '+btn('Ver caçadas','openTab(2)')
+}
+function collection(){
+ return '<div class="pair"><b>'+s.stable.filter(Boolean).length+' / 4 companheiros</b>'+btn(s.town?'Incubadora':'Ir à cidade',s.town?'openTab(8)':'arrive()')+'</div>'+bestiary.map((b,i)=>{
+ const p=s.stable[i];
+ return petCard(p?petFrame(i):i-1,b.name+(p?' · Nv. '+p.level:''),p?petType(i)+' · '+petDamage(i)+' de dano<br>'+b.power+(i&&p.level>=10?' <b>Evolução +20% de dano.</b>':'')+meter('EXP',p.exp,p.level*60,'pet'):b.egg+' · '+zones[i-1][0]+'<br>'+b.power,p?btn(s.activePet===i?'Ativo':'Equipar','adopt('+i+')',s.activePet===i):'')
+ }).join('')+'<small>Somente o companheiro ativo recebe EXP. Pets da incubadora evoluem no nível 10. Lúmen já tem sua forma definitiva.</small>'
+}
+function eggBag(){return '<hr><div class="tag">Ovos · '+s.eggs.reduce((x,y)=>x+y,0)+'</div>'+s.eggs.map((n,j)=>n?petCard(j,bestiary[j+1].egg+' × '+n,zones[j][0]):'').join('')+(s.nest?'<p>'+nestLine()+'</p>':'')+(s.town?btn('Incubadora','openTab(8)'):'<p class="muted">Visite a incubadora em Aurora para usar os ovos.</p>')}
+function petHud(){
+ $('pet').textContent=active().name+' · Nv. '+s.pl;$('type5').textContent=petType(s.activePet);
+ $('more').textContent='Coleção · '+s.stable.filter(Boolean).length+'/4 ›';
+ $('eggStatus').textContent=s.nest?nestLine():eggLine(s.area);
+ $('dock').children[1].classList.toggle('alert5',!!ready()||!s.nest&&s.eggs.some((v,i)=>v&&!s.stable[i+1]));
+ townNodes[3].classList.toggle('alert5',!!ready()||s.eggs.some(v=>v>0))
+}
+
+const current=k=>k==='cape'||k==='armor'&&s.rank>=3, maxHP=()=>90+20*s.lvl,need=()=>80*s.lvl,atk=()=>Math.round((10+3*s.lvl+4*s.rank)*weapons[s.weapon][2]*(s.classId?1.25:1)),petAtk=()=>petDamage(s.activePet);
 let heroAnim=0,petAnim=0,enemyAnim=0,travel=0,floats=[],heroCD=.75,petCD=1.3,enemyCD=2,time=0,xp=0,gold=0,kills=0,tab=-1,logs=[],timer;
-function save(){try{localStorage.setItem(KEY,JSON.stringify(s));$('version').textContent='v0.0.4  ·  Salvo neste navegador'}catch{$('version').textContent='v0.0.4 · Salvamento indisponível'}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(s));$('version').textContent='v0.0.5  ·  Salvo neste navegador'}catch{$('version').textContent='v0.0.5 · Salvamento indisponível'}}
 function notice(t){$('toast').textContent=t;$('toast').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('toast').hidden=true,2200)}
 function toggle(){if(s.town)return;s.run=!s.run;save();hud()}
 function pop(text,x,col,y=43){let [a,b]=spawn[target];floats.push({text,x:x<0?me.x:a+x-36,col,y:x<0?me.y-100:b-y-26,t:1})}
 function resetFight(){chooseTarget();heroCD=.65;petCD=1.15;enemyCD=1.9;travel=.72;s.enemy=zones[s.area][4];heroAnim=petAnim=enemyAnim=0}
 function defeat(){
- const i=s.area,a=zones[i];kills++;s.wins[i]++;xp+=a[6];s.xp+=a[6];s.px+=a[6];gold+=a[7];s.gold+=a[7];
+ const i=s.area,a=zones[i];const exp=Math.round(a[6]*(s.activePet===2?1.15:1));kills++;s.wins[i]++;xp+=exp;s.xp+=exp;gold+=a[7];s.gold+=a[7];
  let material=Math.random()<.35;if(material)s.items[i]++;
- logs.unshift('+'+a[6]+' EXP  ·  +'+a[7]+' ouro'+(material?'  ·  '+a[8]:''));logs.length=Math.min(3,logs.length);
- pop('+'+a[6]+' EXP',45,'#a4ffbe',77);
+ logs.unshift('+'+exp+' EXP  ·  +'+a[7]+' ouro'+(material?'  ·  '+a[8]:''));logs.length=Math.min(3,logs.length);
+ pop('+'+exp+' EXP',45,'#a4ffbe',77);
  if(s.xp>=need()){s.xp-=need();s.lvl++;s.hp=maxHP();notice('Nível '+s.lvl+' alcançado! '+(zones.find(a=>a[2]===s.lvl)?.[0]||''))}
- if(s.px>=60*s.pl){s.px-=60*s.pl;s.pl++}
- s.hp=Math.min(maxHP(),s.hp+Math.ceil(maxHP()*.16));resetFight();save()
+ huntPets(i,exp)
+ s.hp=Math.min(maxHP(),s.hp+Math.ceil(maxHP()*(s.activePet===1?.22:.16)));resetFight();save()
 }
 function tick(dt){
  if(s.town||!s.run)return;elapsed+=dt;time+=dt;
@@ -268,7 +379,7 @@ function tick(dt){
  if(approach(dt))return;if(travel>0){travel=Math.max(0,travel-dt);return}
  heroCD-=dt;petCD-=dt;enemyCD-=dt;
  if(heroCD<=0){heroCD+=weapons[s.weapon][3];heroAnim=.2;let crit=Math.random()<.12,n=atk()*(crit?2:1);s.enemy-=n;pop((crit?'✦ ':'')+n,54,'#ffe099')}
- if(petCD<=0&&s.enemy>0){petCD+=1.6;petAnim=.35;s.enemy-=petAtk();pop(petAtk(),30,'#a8eeff',55)}
+ if(petCD<=0&&s.enemy>0){petCD+=s.activePet===0?1.3:1.6;petAnim=.35;s.enemy-=petAtk();pop(petAtk(),30,'#a8eeff',55)}
  if(s.enemy<=0){defeat();return}
  if(enemyCD<=0){enemyCD+=2;enemyAnim=.23;let dmg=zones[s.area][5];s.hp-=dmg;pop('−'+dmg,-24,'#ff9082',70);
  if(s.hp<=0){s.hp=maxHP();s.run=false;resetFight();notice('Derrota. Vida restaurada. Retome a caça ou troque de área.');save()}}
@@ -279,7 +390,7 @@ const fmt=n=>Math.floor(n).toLocaleString('pt-BR');
 function hud(){
  let a=zones[s.area];$('area').textContent='✦  '+a[0]+'  ✦';$('role').textContent='Nv. '+s.lvl+' · '+(s.classId?weapons[s.weapon][1]:'Aprendiz');$('who').textContent=s.name;$('gear').textContent=weapons[s.weapon][0]+' +'+s.rank;
  $('meters').innerHTML=meter('HP',s.hp,maxHP())+meter('EXP',s.xp,need(),'xp');$('coins').textContent='◉ '+fmt(s.gold)+' ouro';$('power').textContent='Ataque '+atk();
- $('pet').textContent='Lúmen · Nv. '+s.pl;$('bond').innerHTML=meter('EXP',s.px,60*s.pl,'pet');
+ petHud();$('bond').innerHTML=meter('EXP',s.px,60*s.pl,'pet');
  $('foe').textContent=a[1];$('info').textContent='Nv. '+a[2]+' · '+a[8]+' 35%';$('target').innerHTML=meter('HP',s.enemy,a[4]);
  $('state').className=s.run?'active':'';$('state').textContent=s.run?'● Ativa':'Ⅱ Pausada';$('run').textContent=s.run?'Ⅱ  Pausar caça':'▶  Retomar caça';
  $('clock').textContent=[Math.floor(time/3600),Math.floor(time/60)%60,Math.floor(time)%60].map(n=>('0'+n).slice(-2)).join(':');
@@ -288,7 +399,7 @@ function hud(){
  $('feed').innerHTML='<b>◆ '+a[0]+'</b><br>'+ (s.area<2?'Próxima área · Nv. '+zones[s.area+1][2]:'Última área da prévia')+'<br>'+ (s.classId?'Profissão ativa':s.lvl>=30?'Profissão disponível em Herói':'Escolha sua profissão no nível 30');
  townHud();if(modal.open&&tab!==0&&tab!==5&&tab!==6)panel()
 }
-const names=['Herói','Lúmen','Mapa','Mochila','Cidade','Guia','Party'];
+const names=['Herói','Pets','Mapa','Mochila','Cidade','Guia','Party'];
 const icons=[
 
  '<path fill="#badfff" d="M4 20L7 13 5 6 12 2 19 6 17 13 20 20 13 22V12H11V22Z"/><path fill="#374274" d="M6 9L12 11 18 9V12L12 16 6 12Z"/><path fill="#ffd372" d="M11 2H13V10H11Z"/>',
@@ -301,10 +412,10 @@ icons.push('<g fill="#8ce6ef"><circle cx="5" cy="9" r="3"/><circle cx="19" cy="9
 icons[4]='<path fill="#efdaab" d="M2 21V9H8V4H16V9H22V21Z"/><path fill="#57bafa" d="M0 10L5 3 10 10ZM14 10L19 3 24 10ZM6 6L12 0 18 6Z"/><path fill="#533853" d="M10 21V16A2 2 0 0 1 14 16V21ZM4 12H6V16H4ZM18 12H20V16H18Z"/>';
 $('dock').innerHTML=names.map((v,i)=>'<button onclick="'+(i===4?"arrive()":"openTab("+i+")")+'"><svg viewBox="0 0 24 24">'+icons[i]+'</svg>'+v+'</button>').join('');
 names.push('Alquimista','Incubadora','Mercado','Cidade de Aurora');
-const modal=$('modal');
+let previousBody='';const modal=$('modal');
 function btn(t,fn,d=false){return '<button '+(d?'disabled':'')+' onclick="'+fn+'">'+t+'</button>'}
 function item(t,sub,action=''){return '<div class="item pair"><div>'+t+'<small>'+sub+'</small></div>'+action+'</div>'}
-function openTab(i){if(i===4&&!s.town){arrive();return}tab=i;panel();if(!modal.open)modal.showModal()}
+function openTab(i){if(i!==tab)modal.scrollTop=0;if(i===4&&!s.town){arrive();return}tab=i;panel();if(!modal.open)modal.showModal()}
 function refresh(){save();portrait('avatar',0);portrait('wolf',1);portrait('mob',2);hud()}
 function rename(){s.name=$('nick').value.trim().slice(0,14)||s.name;modal.close();refresh()}
 function equip(i){if(s.classId)return;s.weapon=Object.keys(weapons)[i];refresh();panel()}
@@ -315,15 +426,16 @@ function forge(){if(!s.town)return;let cost=40*(1+s.rank);if(s.gold>=cost){s.gol
 function panel(){
  $('title').textContent=tab===4?'Ferreiro':names[tab];let html='';
  if(tab===0)html='<input aria-label="Nome" maxlength="14" id="nick"> '+btn('Renomear','rename()')+'<p>Escolha a arma de aprendiz. No nível 30, confirme sua profissão para receber +25% de ataque e fixar a arma.</p>'+Object.values(weapons).map(([w,j,m,t],i)=>item(w+' · '+j,Math.round((10+3*s.lvl+4*s.rank)*m*(s.classId?1.25:1))+' dano a cada '+t+' s',btn(w===weapons[s.weapon][0]?'Em uso':'Equipar','equip('+i+')',!!s.classId||w===weapons[s.weapon][0]))).join('')+btn(s.classId?'Profissão ativa':'Confirmar profissão · Nv. 30','job()',s.lvl<30||!!s.classId);
- if(tab===1)html='<p>Lúmen, seu lobo lunar, luta ao seu lado e ganha a mesma EXP a cada vitória.</p>'+item('Nv. '+s.pl,'Dano '+petAtk()+' a cada 1,6 s')+meter('EXP',s.px,60*s.pl,'pet');
- if(tab===2)html=(s.town?'<p>Escolha onde caçar.</p>':item('Cidade de Aurora','Forja, alquimia, mercado e party',btn('Voltar','arrive()')))+zones.map(([z,n,l,c,h,d,e,o],i)=>item(z,n+' · Nv. '+l+'<br>'+e+' EXP · '+o+' ouro<br>'+s.wins[i]+' vitórias',btn(s.lvl<l?'Nv. '+l:!s.town&&s.area===i?'Atual':'Caçar','hunt('+i+')',s.lvl<l))).join('');
+ if(tab===1)html=collection()
+ if(tab===2)html=(s.town?'<p>Escolha onde caçar.</p>':item('Cidade de Aurora','Forja, alquimia, mercado e party',btn('Voltar','arrive()')))+zones.map(([z,n,l,c,h,d,e,o],i)=>item(z,n+' · Nv. '+l+'<br>'+e+' EXP · '+o+' ouro<br>'+s.wins[i]+' vitórias<br>'+eggLine(i),btn(s.lvl<l?'Nv. '+l:!s.town&&s.area===i?'Atual':'Caçar','hunt('+i+')',s.lvl<l))).join('');
  if(tab===3)html='<b>'+fmt(s.gold)+' ouro</b>'+potionPanel()+s.items.map((n,i)=>item(zones[i][8]+' × '+n,zones[i][1]+' · 35% de chance')).join('')+(s.town?btn('Mercado','openTab(9)'):btn('Ir à cidade para vender','arrive()'));
+ if(tab===3)html+=eggBag();
  if(tab>=7)html=servicesPage(tab);
  if(tab===4)html='<p>O refinamento vale para todas as armas e acrescenta 4 pontos ao ataque base a cada nível.</p>'+item(weapons[s.weapon][0]+' +'+s.rank,'Saldo de '+fmt(s.gold)+' ouro',btn('Refinar · '+(s.rank+1)*40,'forge()',s.gold<40*(s.rank+1)));
  if(tab===6)html=partyPage();
- if(tab===5)html='<b>Idle Aurora RPG · v0.0.4</b><p>As caçadas acontecem enquanto a aba está visível. Use Mapa para escolher a região e Herói para trocar a arma ou o nome.</p><p>Cada vitória recupera 16% da vida. Após uma derrota a caça pausa e sua vida volta ao máximo.</p><p>Na cidade, toque nos prédios para refinar a arma, preparar poções, vender materiais ou trocar com a party. A caça fica pausada na praça. As taxas por hora são estimativas da sessão após 10 segundos.</p><p>O progresso fica neste navegador. Não há ganho offline. Para se encontrar, os membros da party devem abrir Cidade.</p>'+btn('Salvar agora','save();modal.close()');
- if(tab!==0&&$('body').dataset.prev===html)return;$('body').dataset.prev=html;$('body').innerHTML=html;
- if(tab===0)$('nick').value=s.name
+ if(tab===5)html='<b>Idle Aurora RPG · v0.0.5</b><p>Encontre ovos na caça e leve-os à incubadora em Aurora. Com um ovo incubando, vença caçadas e volte à cidade para eclodir. Use Pets para trocar seu companheiro.</p><p>As caçadas acontecem enquanto a aba está visível. Use Mapa para escolher a região e Herói para trocar a arma ou o nome.</p><p>Cada vitória recupera 16% da vida, ou 22% com Flora. Após uma derrota a caça pausa e sua vida volta ao máximo.</p><p>Na cidade, toque nos prédios para refinar a arma, preparar poções, vender materiais ou trocar com a party. A caça fica pausada na praça. As taxas por hora são estimativas da sessão após 10 segundos.</p><p>O progresso fica neste navegador. Não há ganho offline. Para se encontrar, os membros da party devem abrir Cidade.</p>'+btn('Salvar agora','save();modal.close()');
+ if(tab!==0&&previousBody===html)return;previousBody=html;$('body').innerHTML=html;
+ fillMedals();if(tab===0)$('nick').value=s.name
 }
 const townArt=new Image(),wildArt=new Image();
 townArt.src='aurora-004.webp';wildArt.src='natureza-004.webp';
@@ -364,7 +476,7 @@ function townFrame(){
  for(const j of [0,1]){
   g.save();if(j)g.translate(left?41:-41,12);
   g.fillStyle='#532c2966';g.beginPath();g.ellipse(0,0,j?16:24,j?6:9,0,0,7);g.fill();
-  paint(g,j?5:faceOf(a.weapon),j?39:80,left);g.restore()
+  if(j)paintPet(g,a.petId,39,left);else paint(g,faceOf(a.weapon),80,left);g.restore()
  }
  caption(0,-86,a.name,a.slot===slot?'#fff4ac':'#cbf1ff',Math.max(13,Math.min(19,1080/size)));
  g.restore()
@@ -420,9 +532,9 @@ function potionPanel(){
 }
 function servicesPage(i){
  if(i===7)return '<p>Prepare uma poção com seiva do vale ou compre uma pronta.</p>'+item('Preparar','Seiva disponível · '+s.items[0],btn('Usar 2 seivas','brew(false)',!!offer||s.items[0]<2))+item('Comprar','Saldo · '+s.gold+' ouro',btn('Pagar 25 ouro','brew(true)',!!offer||s.gold<25))+potionPanel();
- if(i===8)return '<div class="egg"></div><h2>Estufa lunar</h2><p>A incubação de ovos será liberada em uma próxima versão. Por enquanto, você pode acompanhar seu companheiro aqui.</p>'+item('Lúmen · Nv. '+s.pl,'Lobo lunar',btn('Ver Lúmen','openTab(1)'))+meter('EXP',s.px,60*s.pl,'pet');
+ if(i===8)return nestView()
  if(i===9)return storePanel();
- if(i===10)return places.map((n,j)=>item(n,['Refinamento de armas','Reunir a party','Poções de vida','Companheiros · ovos em breve','Vendas e trocas'][j],btn('Visitar','service('+j+')'))).join('')+btn('Escolher área de caça','openTab(2)')
+ if(i===10)return places.map((n,j)=>item(n,['Refinamento de armas','Reunir a party','Poções de vida','Incubar ovos e treinar pets','Vendas e trocas'][j],btn('Visitar','service('+j+')'))).join('')+btn('Escolher área de caça','openTab(2)')
 }
 
 // Material swaps are scoped to the current party. Each side approves the same single-unit exchange.
