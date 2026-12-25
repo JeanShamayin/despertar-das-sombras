@@ -1,4 +1,4 @@
-<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Idle Aurora RPG · v0.0.6</title>
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Idle Aurora RPG · v0.0.7</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#131427;color:#fffbec;font:14px system-ui;--gold:#ffda91;--edge:#b4946980;--mint:#84efd0}#world{width:100%;height:100%;position:fixed;inset:0;image-rendering:pixelated}main{position:absolute;inset:0;pointer-events:none;background:linear-gradient(#100e2840,transparent 25%,transparent 70%,#0f0d2385)}main>*{pointer-events:auto}button,input{font:inherit;color:inherit}button{border:1px solid var(--edge);border-radius:8px;background:#343049;padding:9px;cursor:pointer;font-weight:600}button:hover:enabled{background:#4d4262;border-color:var(--gold)}button:disabled{opacity:.53;cursor:default}button:active:enabled{transform:translateY(1px)}
 .panel,dialog{background:linear-gradient(130deg,#26273ef7,#111323f5);border:1px solid #cfa878a1;border-radius:13px;box-shadow:0 5px 15px #08071750,inset 0 0 0 3px #1011239c,inset 0 0 0 4px #d8ae5c24;padding:15px;color:inherit}aside{width:246px;position:absolute;top:18px;left:18px}aside:last-of-type{left:auto;right:18px;width:263px}article+article{margin-top:9px}
@@ -105,14 +105,29 @@ nav .alert5:after,.place.alert5:before{content:"";position:absolute;width:9px;he
 .detail6 small,#body .grid6+small{display:block;margin:7px 0;line-height:1.4;color:#c1d2ea}
 .detail6 strong{font-size:16px}.line6{margin:8px 0;color:#a6f4ed;font-size:13px}
 #modal:has(.grid6){overflow-x:hidden}.tabs6 button{min-width:0} @media(max-width:360px){.tabs6 button{font-size:9px}#body .detail6 .tile6{width:45px}.detail6{padding:8px}.detail6 strong{font-size:14px}}
+#modal:has(.slots7),#modal:has(.guild7){width:min(530px,96vw);overflow-x:hidden}
+.slots7,.base7{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:10px 0}
+.slots7 section,.guild7{display:flex;border:1px solid var(--tone);border-radius:9px;background:linear-gradient(#0a1734,#182e56);align-items:center;padding:9px;gap:7px}
+.slots7 section{flex-direction:column;text-align:center;padding:8px 3px}
+.slots7 section button,.base7 button{font-size:12px;padding:7px 4px;width:94%}
+.slots7 section button:last-child{margin-top:auto}
+.slots7 small,.guild7 small{display:block;font-size:12px;line-height:1.4}
+.slots7 strong,.guild7 strong{color:var(--tone)}
+.slots7 .face7{border:0;background:none;box-shadow:none;white-space:normal}
+.face7:hover{background:#315080}
+.slots7 svg,.guild7 svg{display:block;width:54px;height:54px;margin:0 auto 6px;background:radial-gradient(color-mix(in srgb,var(--tone) 35%,transparent),transparent 70%);filter:drop-shadow(0 3px 2px #030d27)}
+.guild7 svg{width:64px;flex:none;margin:0}.guild7{margin:12px 0}.guild7 small{margin:6px 0}
+.tabs6{grid-template-columns:repeat(4,1fr)}
+#arts7{display:block;margin:6px 0;line-height:1.4}
+@media(max-width:420px){.slots7 small,.slots7 section button{font-size:11px}.slots7{gap:4px}.slots7 svg{width:42px;height:42px}.guild7 svg{width:44px}}
 </style>
 <canvas id="world"></canvas>
-<main><div id="services" hidden></div><div class="panel" id="citySide"><small id="count"></small><button class="groupBtn" onclick="openTab(6)">Reunir party</button><button id="headOut" class="primary" onclick="openTab(2)">Ir à caça</button></div><button id="tradeNews" hidden onclick="openTab(9)">Proposta de troca · Ver</button>
+<main><div id="services" hidden></div><div class="panel" id="citySide"><button id="headOut" class="primary" onclick="openTab(2)">Ir à caça</button></div><button id="tradeNews" hidden onclick="openTab(9)">Proposta de troca · Ver</button>
 <header><h1>IDLE AURORA RPG</h1><div id="area"></div></header>
 <aside><article class="panel"><div class="row"><canvas class="portrait" id="avatar"></canvas><div><div class="tag" id="role"></div><h3 id="who"></h3><small id="gear"></small></div></div>
 <div id="meters"></div><div id="money"><hr><div class="pair"><b class="coin" id="coins"></b><small id="power"></small></div></div></article>
-<article class="panel" id="buddy"><div class="row"><canvas class="portrait" id="wolf"></canvas><div><div class="tag">Companheiro</div><h3 id="pet"></h3><small id="type5">Lobo lunar</small></div></div><div id="bond"></div><button id="more" onclick="openTab(1)">Ver companheiro ›</button></article><div id="team"></div></aside>
-<aside><article class="panel"><div class="pair"><span class="tag">Caça</span><small id="state"></small></div><hr><div class="row"><canvas class="portrait" id="mob"></canvas><div><h3 id="foe"></h3><small id="info"></small></div></div><div id="target"></div><small id="eggStatus"></small><button class="primary" id="run" onclick="toggle()"></button></article>
+<article class="panel" id="buddy"><div class="row"><canvas class="portrait" id="wolf"></canvas><div><div class="tag">Companheiro</div><h3 id="pet"></h3><small id="type5">Lobo lunar</small></div></div><div id="bond"></div><button id="more" onclick="openTab(1)">Ver companheiro ›</button></article></aside>
+<aside><article class="panel"><div class="pair"><span class="tag">Caça</span><small id="state"></small></div><hr><div class="row"><canvas class="portrait" id="mob"></canvas><div><h3 id="foe"></h3><small id="info"></small></div></div><div id="target"></div><small id="arts7"></small><small id="eggStatus"></small><button class="primary" id="run" onclick="toggle()"></button></article>
 <article class="panel rates"><div class="pair"><span class="tag">Sessão</span><small id="clock"></small></div><div id="rates"></div><div class="optional"><hr><div class="tag">Últimos ganhos</div><div id="journal"></div></div></article></aside>
 <div id="feed"></div><nav class="panel" id="dock"></nav><div id="version"></div><div class="panel" id="toast" hidden></div></main>
 <dialog id="modal"><div class="pair"><h2 id="title"></h2><button aria-label="Fechar" onclick="modal.close()">✕</button></div><hr><section id="body"></section></dialog>
@@ -229,7 +244,7 @@ function approach(dt){
  return walk
 }
 function snapshot(){
- return {slot,petId:petFrame(s.activePet),town:s.town,visitor,trade:offer?[offer.id,offer.to,offer.out,offer.get,offer.mode].join("."):"",no:rejected,x:me.x,y:me.y,angle:me.angle,walk:walk&&s.run,target,enemy:s.enemy,hp:s.hp,lvl:s.lvl,area:s.area,name:s.name,weapon:s.weapon,job:!!s.classId,ha:heroAnim,pa:petAnim,ea:enemyAnim,run:s.run}
+ return {slot,petId:petFrame(s.activePet),town:s.town,visitor,trade:offer?[offer.id,offer.to,offer.out,offer.get,offer.mode].join("."):"",no:rejected,x:me.x,y:me.y,angle:me.angle,walk:walk&&s.run,target,enemy:s.enemy,mhp:maxHP(),hp:s.hp,lvl:s.lvl,area:s.area,name:s.name,weapon:s.weapon,job:!!s.classId,ha:heroAnim,pa:petAnim,ea:enemyAnim,run:s.run}
 }
 function caption(x,y,text,color,size=12){
  g.fillStyle=color;g.strokeStyle='#142539';g.lineWidth=3;g.font='bold '+size+'px system-ui';g.textAlign='center';g.strokeText(text,x,y);g.fillText(text,x,y)
@@ -253,7 +268,7 @@ function draw(){
  layer(px+(tx-px)*leap,py+(ty-py)*leap,1,()=>{g.save();g.translate(0,-leap*10);paintPet(g,a.petId,a.petId>=6?46:40,co<0);g.restore()});
  layer(x,y,1,()=>{
  hero(a,co,si);
- bar(0,-88,a.hp/(90+20*a.lvl),local?'#72f5b0':'#78dfff');caption(0,-92,a.name,local?'#fff7c2':'#bcf0ff');
+ bar(0,-88,a.hp/(a.mhp||90+20*a.lvl),local?'#72f5b0':'#78dfff');caption(0,-92,a.name,local?'#fff7c2':'#bcf0ff');
  if(local)poly(g,[[-6,-114],[6,-114],[0,-105]],'#ffdb47','#543712',1.5);
  if(a.ha>0)trail(a,tx,ty,x,y,co)
  })
@@ -404,8 +419,8 @@ function wear6(id){
  const o=lookup6(id);if(!o||o.k<3&&s.classId&&keys6[o.k]!==s.classId)return;
  const remove=worn6(o);
  bag6.slots[o.k]=remove?null:id;
- if(!remove&&o.k<3)s.weapon=keys6[o.k];
- s.hp=Math.min(s.hp,maxHP());refresh()
+ if(!remove&&o.k<3)swap7(o.k);
+ s.hp=Math.min(s.hp,maxHP());refresh();if(viaHero7)openTab(0)
 }
 function salvage6(id){
  const o=lookup6(id);
@@ -429,23 +444,93 @@ function tile6(o){
  return '<button title="'+label6(o)+' · '+tiers6[o.t]+'" style="--tone:'+colors6[o.t]+'" class="tile6 '+(pick6===o.id?'sel6':'')+'" onclick="pick6='+o.id+';panel()"><svg viewBox="0 0 32 32">'+art6[o.k]+'</svg>'+(worn6(o)?'<i>✓</i>':'')+(o.r?'<span>+'+o.r+'</span>':'')+'</button>'
 }
 function armory6(){
- const b=bag6,list=b.items.filter(o=>filter6===-1||(filter6===5?worn6(o):filter6===0?o.k<3:o.k===filter6));
+ const b=bag6,list=b.items.filter(o=>!worn6(o)&&(filter6===-1||(filter6===0?o.k<3:o.k===filter6)));
  const o=list.find(o=>o.id===pick6)||list[0];pick6=o?.id||0;
- let h=(b.items.length===30?'<b>Mochila cheia · Novos drops viram pó arcano.</b><hr>':'')+'<div class="pair"><b>Equipamentos · '+b.items.length+'/30</b><small>'+b.dust+' pó arcano</small></div><div class="line6">ATQ '+atk()+'　 HP máx. '+maxHP()+'　 Crítico '+(12+total6(2))+'%</div>';
- h+='<div class="tabs6">'+[ -1,0,3,4,5].map((v,i)=>btn(['Tudo','Armas','Armadura','Anéis','Em uso'][i],'filter6='+v+';panel()',filter6===v)).join('')+'</div>';
+ let h=(b.items.length===30?'<b>Mochila cheia · Novos drops viram pó arcano.</b><hr>':'')+'<div class="pair"><b>Acervo · '+b.items.length+'/30</b><small>'+b.dust+' pó arcano</small></div><div class="line6">ATQ '+atk()+'　 HP máx. '+maxHP()+'　 Crítico '+(12+total6(2))+'%</div>';
+ h+='<div class="tabs6">'+[-1,0,3,4].map((v,i)=>btn(['Tudo','Armas','Armadura','Anéis'][i],'filter6='+v+';panel()',filter6===v)).join('')+'</div>';
+ if(viaHero7)h+=btn('Voltar ao Herói','openTab(0)');if(filter6===0)h+=basics7();
  if(o){
- const old=lookup6(b.slots[o.k]),locked=o.k<3&&s.classId&&keys6[o.k]!==s.classId;
- h+='<section class="detail6" style="--tone:'+colors6[o.t]+'"><div class="row">'+tile6(o)+'<div><strong style="color:var(--tone)">'+label6(o)+'</strong><small>'+tiers6[o.t]+' · '+zones[o.z][0]+'</small>'+stats6(attrs6(o))+'</div></div><small>'+(locked?'Incompatível com sua profissão':worn6(o)?o.k<3&&keys6[o.k]!==s.weapon?'Reservada para '+kinds6[o.k]+' · troque em Herói':'Equipada no herói':'Comparado com '+(old?label6(old):'o espaço vazio')+' · '+stats6(attrs6(o).map((v,j)=>v-attrs6(old)[j])))+'</small><div class="row">'+btn(worn6(o)?'Remover':o.k<3?'Usar '+kinds6[o.k]:'Equipar','wear6('+o.id+')',!!locked)+(s.town?worn6(o)?btn('Ferreiro','openTab(4)'):btn('Desmontar','salvage6('+o.id+')'):'')+'</div></section>'
+ const old=lookup6(b.slots[o.k<3?type7():o.k]),locked=o.k<3&&s.classId&&keys6[o.k]!==s.classId;
+ h+='<section class="detail6" style="--tone:'+colors6[o.t]+'"><div class="row">'+tile6(o)+'<div><strong style="color:var(--tone)">'+label6(o)+'</strong><small>'+tiers6[o.t]+' · '+zones[o.z][0]+'</small>'+stats6(attrs6(o))+'</div></div><small>'+(locked?'Incompatível com sua profissão':'Comparado com '+(old?label6(old):'o espaço vazio')+' · '+stats6(attrs6(o).map((v,j)=>v-attrs6(old)[j])))+'</small><div class="row">'+btn(o.k<3?'Usar '+kinds6[o.k]:'Equipar','wear6('+o.id+')',!!locked)+(s.town?btn('Desmontar','salvage6('+o.id+')'):'')+'</div></section>'
  }else h+='<p>'+(b.items.length?'Nenhuma peça neste filtro.':'Vença monstros para encontrar seu primeiro equipamento.')+'</p>';
- return h+'<div class="grid6">'+list.map(tile6).join('')+'</div><small>20% por vitória · Peça garantida em até '+(6-b.dry)+' vitória(s). Com 30 peças, novos drops viram pó arcano. Desmonte peças na cidade.</small>'
+ return h+'<div class="grid6">'+list.map(tile6).join('')+'</div><small>Peças em uso ficam no Herói e contam no limite de 30. 20% por vitória · Peça garantida em até '+(6-b.dry)+' vitória(s). Com 30 peças, novos drops viram pó arcano. Desmonte peças na cidade.</small>'
 }
 function smith6(){
  return '<hr><div class="tag">Peças equipadas · '+bag6.dust+' pó arcano</div><p>Refine até +5 sem risco. A primeira melhoria de cada peça custa apenas ouro.</p>'+bag6.slots.map(lookup6).filter(Boolean).map(o=>item(label6(o),tiers6[o.t]+' · '+stats6(attrs6(o))+(o.r<5?'<br>Ganho · '+stats6(attrs6({...o,r:o.r+1}).map((v,i)=>v-attrs6(o)[i])):''),btn(o.r===5?'Máximo':cost6(o)+' ouro + '+o.r+' pó','refine6('+o.id+')',o.r===5||s.gold<cost6(o)||bag6.dust<o.r))).join('')+btn('Abrir equipamentos','materials6=false;openTab(3)')
 }
 
+// One active weapon. Older saves kept the other two types on standby.
+keys6.forEach((w,i)=>{if(w!==s.weapon)bag6.slots[i]=null});
+s.mastered??=false;
+s.cool7??=[0,0];
+const paths7=[
+ ['Cavaleiro','Corte solar','Lâmina da aurora','#ffce77'],
+ ['Patrulheiro','Tiro preciso','Chuva de flechas','#75f2c5'],
+ ['Arquimago','Faísca','Meteoro astral','#d9a5ff']
+];
+const type7=()=>keys6.indexOf(s.weapon),path7=()=>paths7[type7()];
+const role7=()=>s.mastered?path7()[0]:s.classId?weapons[s.weapon][1]:'Aprendiz';
+const times7=[6,12],power7=i=>[160,230][i]+(s.mastered?40:0);
+function strike7(){
+ const i=s.classId&&!s.cool7[1]?1:!s.cool7[0]?0:-1;
+ const crit=Math.random()<(12+total6(2))/100;
+ const n=Math.round(atk()*(crit?2:1)*(i<0?1:power7(i)/100));
+ if(i>=0){
+  s.cool7[i]=times7[i];pop(path7()[1+i],36,path7()[3],105);
+  heroAnim=.28
+ }
+ s.enemy-=n;pop((crit?'✦ ':'')+n,54,i<0?'#ffe099':path7()[3])
+}
+function skills7(){
+ return [0,1].map(i=>item('<b style="color:'+path7()[3]+'">'+path7()[1+i]+'</b>',power7(i)+'% do ataque · recarga de '+times7[i]+' s',i&&!s.classId?'Classe · Nv. 30':'Automática')).join('')
+}
+function skillHud7(){
+ if(s.town)return;
+ $('arts7').textContent=[0,1].slice(0,s.classId?2:1).map(i=>path7()[1+i]+' · '+(s.cool7[i]?Math.ceil(s.cool7[i])+' s':'Pronta')).join('　');
+ $('arts7').style.color=path7()[3]
+}
+function choose7(i){
+ if(!s.town||tab!==11||s.lvl<30||s.classId||!keys6[i])return;
+ const w=keys6[i];
+ if(!confirm('Escolher '+weapons[w][1]+' de forma permanente? A arma passa a ser '+weapons[w][0]+'. As peças incompatíveis ficam na mochila.'))return;
+ s.classId=w;swap7(i);refresh()
+}
+function evolve7(){
+ if(!s.town||tab!==11||!s.classId||s.mastered||s.lvl<50)return;
+ if(confirm('Evoluir para '+path7()[0]+'?')){s.mastered=true;refresh()}
+}
+function guild7(){
+ if(!s.town)return '';
+ if(s.classId)return '<h2>'+role7()+' · Nv. '+s.lvl+'</h2><p>'+weapons[s.weapon][0]+' · Bônus permanente de 25% no ataque.</p>'+skills7()+(s.mastered?'<p class="active">Evolução concluída · As duas técnicas receberam 40 pontos percentuais de dano.</p>':item(path7()[0]+' · Nv. 50','As técnicas passam a causar 200% e 270% do ataque.',btn('Evoluir','evolve7()',s.lvl<50)));
+ return '<div class="tag">Aprendiz · Nv. '+s.lvl+'</div><p>No nível 30, escolha uma classe permanente. Você recebe +25% de ataque e uma segunda técnica automática. No nível 50, volte para evoluir.</p>'+keys6.map((w,i)=>{
+  const p=paths7[i];
+  return '<section class="guild7" style="--tone:'+p[3]+'">'+badge7(i)+'<div><strong>'+weapons[w][1]+' → '+p[0]+'</strong><small>'+weapons[w][0]+' · '+p[1]+' e '+p[2]+'</small>'+btn(s.lvl<30?'Requer Nv. 30':'Escolher '+weapons[w][1],'choose7('+i+')',s.lvl<30)+'</div></section>'
+ }).join('')
+}
+function swap7(i){
+ if(i!==type7())bag6.slots[type7()]=null;
+ s.weapon=keys6[i];s.hp=Math.min(s.hp,maxHP())
+}
+function badge7(i){return '<svg viewBox="0 0 32 32" aria-hidden="true">'+art6[i]+'</svg>'}
+function browse7(k){
+ materials6=false;pick6=0;filter6=k;openTab(3)
+}
+function remove7(id){
+ const o=lookup6(id);if(!o||!worn6(o))return;
+ wear6(id);panel()
+}
+function hero7(){
+ return '<div class="pair"><b id="level7">'+role7()+' · Nv. '+s.lvl+'</b>'+btn('Renomear','rename()')+'</div><input aria-label="Nome" maxlength="14" id="nick"><div class="line6" id="status7">'+status7()+'</div><hr><div class="tag">Equipamentos em uso</div><div class="slots7">'+[type7(),3,4].map((k,i)=>{
+ const o=lookup6(bag6.slots[k]),label=o?label6(o):i?'Vazio':kinds6[k]+' inicial';
+ return '<section style="--tone:'+(o?colors6[o.t]:'#9bb4d5')+'"><small>'+['Arma','Armadura','Anel'][i]+'</small><button class="face7" onclick="browse7('+(i?k:0)+')" aria-label="Trocar '+['arma','armadura','anel'][i]+'">'+badge7(k)+'<strong>'+label+'</strong></button><small>'+(o?tiers6[o.t]+'<br>'+stats6(attrs6(o)):i?'Toque para equipar':'Arma inicial')+'</small>'+(o?btn('Remover','remove7('+o.id+')'):'')+'</section>'
+ }).join('')+'</div><small>Toque em um slot para escolher uma peça. Forja geral +'+s.rank+'.</small><hr><div class="tag">Habilidades</div>'+skills7()+'<small>As técnicas substituem o próximo ataque assim que a recarga termina. Visite a Associação para evoluir.</small>'
+}
+function status7(){return 'ATQ '+atk()+'　 HP máx. '+maxHP()+'　 Crítico '+(12+total6(2))+'%'}
+function basics7(){return s.classId?'':'<div class="tag">Armas iniciais</div><div class="base7">'+keys6.map((w,i)=>btn(kinds6[i],'equip('+i+')',s.weapon===w&&!bag6.slots[i])).join('')+'</div>'}
+
 const current=k=>k==='cape'||k==='armor'&&s.rank>=3, maxHP=()=>90+20*s.lvl+total6(1),need=()=>80*s.lvl,atk=()=>damage6(s.weapon),petAtk=()=>petDamage(s.activePet);
 let heroAnim=0,petAnim=0,enemyAnim=0,travel=0,floats=[],heroCD=.75,petCD=1.3,enemyCD=2,time=0,xp=0,gold=0,kills=0,tab=-1,logs=[],timer;
-function save(){try{localStorage.setItem(KEY,JSON.stringify(s));$('version').textContent='v0.0.6  ·  Salvo neste navegador'}catch{$('version').textContent='v0.0.6 · Salvamento indisponível'}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(s));$('version').textContent='v0.0.7  ·  Salvo neste navegador'}catch{$('version').textContent='v0.0.7 · Salvamento indisponível'}}
 function notice(t){$('toast').textContent=t;$('toast').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('toast').hidden=true,2200)}
 function toggle(){if(s.town)return;s.run=!s.run;save();hud()}
 function pop(text,x,col,y=43){let [a,b]=spawn[target];floats.push({text,x:x<0?me.x:a+x-36,col,y:x<0?me.y-100:b-y-26,t:1})}
@@ -460,12 +545,12 @@ function defeat(){
  s.hp=Math.min(maxHP(),s.hp+Math.ceil(maxHP()*(s.activePet===1?.22:.16)));resetFight();save()
 }
 function tick(dt){
- if(s.town||!s.run)return;elapsed+=dt;time+=dt;
+ if(s.town||!s.run)return;elapsed+=dt;time+=dt;for(let i=0;i<2;i++)s.cool7[i]=Math.max(0,s.cool7[i]-dt);
  heroAnim=Math.max(0,heroAnim-dt);petAnim=Math.max(0,petAnim-dt);enemyAnim=Math.max(0,enemyAnim-dt);
  floats=floats.filter(f=>{f.y+=dt*26;return(f.t-=dt)>0});
  if(approach(dt))return;if(travel>0){travel=Math.max(0,travel-dt);return}
  heroCD-=dt;petCD-=dt;enemyCD-=dt;
- if(heroCD<=0){heroCD+=weapons[s.weapon][3];heroAnim=.2;let crit=Math.random()<(12+total6(2))/100,n=atk()*(crit?2:1);s.enemy-=n;pop((crit?'✦ ':'')+n,54,'#ffe099')}
+ if(heroCD<=0){heroCD+=weapons[s.weapon][3];heroAnim=.2;strike7()}
  if(petCD<=0&&s.enemy>0){petCD+=s.activePet===0?1.3:1.6;petAnim=.35;s.enemy-=petAtk();pop(petAtk(),30,'#a8eeff',55)}
  if(s.enemy<=0){defeat();return}
  if(enemyCD<=0){enemyCD+=2;enemyAnim=.23;let dmg=zones[s.area][5];s.hp-=dmg;pop('−'+dmg,-24,'#ff9082',70);
@@ -475,7 +560,7 @@ function stat(a,b){return '<div class="stats"><span>'+a+'</span><b>'+b+'</b></di
 function meter(t,n,m,k=''){return stat(t,n+' / '+m)+'<div class="meter"><i class="'+k+'" style="width:'+Math.min(100,n/m*100)+'%"></i></div>'}
 const fmt=n=>Math.floor(n).toLocaleString('pt-BR');
 function hud(){
- let a=zones[s.area];$('area').textContent='✦  '+a[0]+'  ✦';$('role').textContent='Nv. '+s.lvl+' · '+(s.classId?weapons[s.weapon][1]:'Aprendiz');$('who').textContent=s.name;$('gear').textContent=weapons[s.weapon][0]+' +'+s.rank;
+ let a=zones[s.area];$('area').textContent='✦  '+a[0]+'  ✦';$('role').textContent='Nv. '+s.lvl+' · '+role7();$('who').textContent=s.name;$('gear').textContent=weapons[s.weapon][0]+' +'+s.rank;
  $('meters').innerHTML=meter('HP',s.hp,maxHP())+meter('EXP',s.xp,need(),'xp');$('coins').textContent='◉ '+fmt(s.gold)+' ouro';$('power').textContent='Ataque '+atk();
  $("dock").children[3].classList.toggle("alert5",bag6.news);petHud();$('bond').innerHTML=meter('EXP',s.px,60*s.pl,'pet');
  $('foe').textContent=a[1];$('info').textContent='Nv. '+a[2]+' · '+a[8]+' 35%';$('target').innerHTML=meter('HP',s.enemy,a[4]);
@@ -483,8 +568,8 @@ function hud(){
  $('clock').textContent=[Math.floor(time/3600),Math.floor(time/60)%60,Math.floor(time)%60].map(n=>('0'+n).slice(-2)).join(':');
  $('rates').innerHTML=stat('Vitórias',kills)+stat('EXP/h',time>=10?fmt(xp*3600/time):'—')+stat('Ouro/h',time>=10?fmt(gold*3600/time):'—');
  $('journal').innerHTML=logs.slice(0,2).map(v=>'<div class="stats active">'+v+'</div>').join('')||'<small>Aguardando vitória…</small>';
- $('feed').innerHTML='<b>◆ '+a[0]+'</b><br>'+ (s.area<2?'Próxima área · Nv. '+zones[s.area+1][2]:'Última área da prévia')+'<br>'+ (s.classId?'Profissão ativa':s.lvl>=30?'Profissão disponível em Herói':'Escolha sua profissão no nível 30');
- townHud();if(modal.open&&tab!==0&&tab!==5&&tab!==6)panel()
+ $('feed').innerHTML='<b>◆ '+a[0]+'</b><br>'+ (s.area<2?'Próxima área · Nv. '+zones[s.area+1][2]:'Última área da prévia')+'<br>'+ (s.mastered?role7():s.classId?'Evolução na Associação · Nv. 50':'Classe na Associação · Nv. 30');
+ skillHud7();if(modal.open&&tab===0&&$("level7"))$("level7").textContent=role7()+" · Nv. "+s.lvl;if(modal.open&&tab===0&&$("status7"))$("status7").textContent=status7();townHud();if(modal.open&&tab!==0&&tab!==5&&tab!==6)panel()
 }
 const names=['Herói','Pets','Mapa','Mochila','Cidade','Guia','Party'];
 const icons=[
@@ -498,23 +583,23 @@ const icons=[
 icons.push('<g fill="#8ce6ef"><circle cx="5" cy="9" r="3"/><circle cx="19" cy="9" r="3"/><path d="M1 19V14Q5 10 9 14V19ZM15 19V14Q19 10 23 14V19Z"/></g><circle fill="#ffdb96" cx="12" cy="6" r="4"/><path fill="#ffdb96" d="M6 21V15Q12 7 18 15V21Z"/>');
 icons[4]='<path fill="#efdaab" d="M2 21V9H8V4H16V9H22V21Z"/><path fill="#57bafa" d="M0 10L5 3 10 10ZM14 10L19 3 24 10ZM6 6L12 0 18 6Z"/><path fill="#533853" d="M10 21V16A2 2 0 0 1 14 16V21ZM4 12H6V16H4ZM18 12H20V16H18Z"/>';
 $('dock').innerHTML=names.map((v,i)=>'<button onclick="'+(i===4?"arrive()":"openTab("+i+")")+'"><svg viewBox="0 0 24 24">'+icons[i]+'</svg>'+v+'</button>').join('');
-names.push('Alquimista','Incubadora','Mercado','Cidade de Aurora');
+names.push('Alquimista','Incubadora','Mercado','Cidade de Aurora','Associação');
 let previousBody='';const modal=$('modal');
 function btn(t,fn,d=false){return '<button '+(d?'disabled':'')+' onclick="'+fn+'">'+t+'</button>'}
 function item(t,sub,action=''){return '<div class="item pair"><div>'+t+'<small>'+sub+'</small></div>'+action+'</div>'}
-function openTab(i){if(i===3){bag6.news=false;save()}if(i!==tab)modal.scrollTop=0;if(i===4&&!s.town){arrive();return}tab=i;panel();if(!modal.open)modal.showModal()}
+let viaHero7=false;function openTab(i){viaHero7=i===3&&modal.open&&tab===0;if(i===3){bag6.news=false;save()}if(i!==tab)modal.scrollTop=0;if(i===4&&!s.town){arrive();return}tab=i;panel();if(!modal.open)modal.showModal()}
 function refresh(){save();portrait('avatar',0);portrait('wolf',1);portrait('mob',2);hud()}
 function rename(){s.name=$('nick').value.trim().slice(0,14)||s.name;modal.close();refresh()}
-function equip(i){if(s.classId)return;s.weapon=Object.keys(weapons)[i];s.hp=Math.min(s.hp,maxHP());refresh();panel()}
-function job(){if(s.lvl>=30&&!s.classId&&confirm('Fixar a profissão da arma atual?')){s.classId=s.weapon;keys6.forEach((w,i)=>{if(w!==s.weapon)bag6.slots[i]=null});refresh();panel()}}
+function equip(i){if(s.classId)return;swap7(i);bag6.slots[i]=null;refresh();if(viaHero7)openTab(0);else panel()}
+
 function hunt(i){if(offer){window.alert('Conclua a troca ou cancele a proposta no mercado antes de sair.');return}if(!zones[i]||s.lvl<zones[i][2])return;s.town=false;$('tradeNews').hidden=true;paintParty();if(s.lvl<zones[i][2])return;if(s.area!==i){s.area=i;floats=[];resetFight()}s.run=true;modal.close();refresh()}
 function sell(i){if(!s.town||offer)return;s.gold+=s.items[i]*(i+1)*5;s.items[i]=0;refresh()}
 function forge(){if(!s.town)return;let cost=40*(1+s.rank);if(s.gold>=cost){s.gold-=cost;s.rank++;refresh()}}
 function panel(){
  $('title').textContent=tab===4?'Ferreiro':names[tab];let html='';
- if(tab===0)html='<input aria-label="Nome" maxlength="14" id="nick"> '+btn('Renomear','rename()')+'<p>Escolha a arma de aprendiz. No nível 30, confirme sua profissão para receber +25% de ataque e fixar a arma.</p>'+Object.values(weapons).map(([w,j,m,t],i)=>item(w+' · '+j,damage6(keys6[i])+' dano a cada '+t+' s',btn(w===weapons[s.weapon][0]?'Em uso':'Equipar','equip('+i+')',!!s.classId||w===weapons[s.weapon][0]))).join('')+btn(s.classId?'Profissão ativa':'Confirmar profissão · Nv. 30','job()',s.lvl<30||!!s.classId);
+ if(tab===0)html=hero7();
  if(tab===1)html=collection()
- if(tab===2)html=(s.town?'<p>Escolha onde caçar.</p>':item('Cidade de Aurora','Forja, alquimia, mercado e party',btn('Voltar','arrive()')))+zones.map(([z,n,l,c,h,d,e,o],i)=>item(z,n+' · Nv. '+l+'<br>'+e+' EXP · '+o+' ouro<br>'+s.wins[i]+' vitórias<br>'+eggLine(i),btn(s.lvl<l?'Nv. '+l:!s.town&&s.area===i?'Atual':'Caçar','hunt('+i+')',s.lvl<l))).join('');
+ if(tab===2)html=(s.town?'<p>Escolha onde caçar.</p>':item('Cidade de Aurora','Forja, alquimia, mercado e Associação',btn('Voltar','arrive()')))+zones.map(([z,n,l,c,h,d,e,o],i)=>item(z,n+' · Nv. '+l+'<br>'+e+' EXP · '+o+' ouro<br>'+s.wins[i]+' vitórias<br>'+eggLine(i),btn(s.lvl<l?'Nv. '+l:!s.town&&s.area===i?'Atual':'Caçar','hunt('+i+')',s.lvl<l))).join('');
  if(tab===3)html='<b>'+fmt(s.gold)+' ouro</b>'+potionPanel()+s.items.map((n,i)=>item(zones[i][8]+' × '+n,zones[i][1]+' · 35% de chance')).join('')+(s.town?btn('Mercado','openTab(9)'):btn('Ir à cidade para vender','arrive()'));
  if(tab===3){
  bag6.news=false;
@@ -524,7 +609,7 @@ function panel(){
  if(tab===4)html='<p>O refinamento vale para todas as armas e acrescenta 4 pontos ao ataque base a cada nível.</p>'+item(weapons[s.weapon][0]+' +'+s.rank,'Saldo de '+fmt(s.gold)+' ouro',btn('Refinar · '+(s.rank+1)*40,'forge()',s.gold<40*(s.rank+1)));
  if(tab===4)html+=smith6();
  if(tab===6)html=partyPage();
- if(tab===5)html='<b>Idle Aurora RPG · v0.0.6</b><p>Abra Mochila para comparar peças comuns, raras, épicas e lendárias. Cada arma guarda seu equipamento. Só a arma ativa concede bônus, junto com a couraça e o anel. Ao confirmar a profissão, as outras armas voltam para a mochila.</p><p>Na cidade, desmonte peças sem uso para obter pó arcano. O ferreiro melhora cada peça equipada até +5, além do refinamento geral.</p><p>Encontre ovos na caça e leve-os à incubadora em Aurora. Com um ovo incubando, vença caçadas e volte à cidade para eclodir. Use Pets para trocar seu companheiro.</p><p>As caçadas acontecem enquanto a aba está visível. Use Mapa para escolher a região e Herói para trocar a arma ou o nome.</p><p>Cada vitória recupera 16% da vida, ou 22% com Flora. Após uma derrota a caça pausa e sua vida volta ao máximo.</p><p>Na cidade, toque nos prédios para refinar a arma, preparar poções, vender materiais ou trocar com a party. A caça fica pausada na praça. As taxas por hora são estimativas da sessão após 10 segundos.</p><p>O progresso fica neste navegador. Não há ganho offline. Para se encontrar, os membros da party devem abrir Cidade.</p>'+btn('Salvar agora','save();modal.close()');
+ if(tab===5)html='<b>Idle Aurora RPG · v0.0.7</b><p>Abra Mochila para comparar peças comuns, raras, épicas e lendárias. Veja e remova as peças em uso no Herói. Toque no slot da arma para trocar a arma inicial. Só a arma ativa concede bônus, junto com a couraça e o anel. Ao confirmar a profissão, as outras armas voltam para a mochila.</p><p>Na cidade, desmonte peças sem uso para obter pó arcano. O ferreiro melhora cada peça equipada até +5, além do refinamento geral.</p><p>Encontre ovos na caça e leve-os à incubadora em Aurora. Com um ovo incubando, vença caçadas e volte à cidade para eclodir. Use Pets para trocar seu companheiro.</p><p>As caçadas acontecem enquanto a aba está visível. Use Mapa para escolher a região e Herói para renomear seu personagem. Na Associação, escolha sua classe no nível 30 e evolua no 50. Abra Party para criar, entrar ou consultar o grupo.</p><p>Cada vitória recupera 16% da vida, ou 22% com Flora. Após uma derrota a caça pausa e sua vida volta ao máximo.</p><p>Na cidade, toque nos prédios para refinar a arma, preparar poções, vender materiais ou trocar com a party. A caça fica pausada na praça. As taxas por hora são estimativas da sessão após 10 segundos.</p><p>O progresso fica neste navegador. Não há ganho offline. Para se encontrar, os membros da party devem abrir Cidade.</p>'+btn('Salvar agora','save();modal.close()');
  if(tab!==0&&previousBody===html)return;previousBody=html;$('body').innerHTML=html;
  fillMedals();if(tab===0)$('nick').value=s.name
 }
@@ -540,7 +625,7 @@ const townNodes=spots.map(([x,y],i)=>{
 });
 function service(i){
  if(!s.town)return;
- if(i===1)openTab(6);else openTab([4,6,7,8,9][i]);
+ openTab([4,11,7,8,9][i]);
 }
 function townSize(){
  let w=innerWidth,h=innerHeight,m=w<760&&h>550;
@@ -597,7 +682,7 @@ function townHud(){
   $('area').textContent='✦  Cidade de Aurora  ✦';
   $('feed').innerHTML='<b>Praça da Aurora</b><br>Toque nos locais para entrar.<br>Escolha uma caça em Mapa.';
   $('headOut').textContent='Ir à caça  ›';
-  $('count').textContent=1+party.filter(a=>a.town&&a.slot!==slot).length+' / 4 na praça';
+
  }
  $('dock').children[4].classList.toggle('active',s.town)
 }
@@ -622,10 +707,11 @@ function potionPanel(){
  return item('Poção de vida × '+s.potions,'Recupera 40% da vida máxima. HP '+s.hp+'/'+maxHP(),btn('Usar','drink()',!s.potions||s.hp>=maxHP()))
 }
 function servicesPage(i){
+ if(i===11)return guild7();
  if(i===7)return '<p>Prepare uma poção com seiva do vale ou compre uma pronta.</p>'+item('Preparar','Seiva disponível · '+s.items[0],btn('Usar 2 seivas','brew(false)',!!offer||s.items[0]<2))+item('Comprar','Saldo · '+s.gold+' ouro',btn('Pagar 25 ouro','brew(true)',!!offer||s.gold<25))+potionPanel();
  if(i===8)return nestView()
  if(i===9)return storePanel();
- if(i===10)return places.map((n,j)=>item(n,['Refinamento de armas','Reunir a party','Poções de vida','Incubar ovos e treinar pets','Vendas e trocas'][j],btn('Visitar','service('+j+')'))).join('')+btn('Escolher área de caça','openTab(2)')
+ if(i===10)return places.map((n,j)=>item(n,['Refinamento de armas','Classes e evolução','Poções de vida','Incubar ovos e treinar pets','Vendas e trocas'][j],btn('Visitar','service('+j+')'))).join('')+btn('Escolher área de caça','openTab(2)')
 }
 
 // Material swaps are scoped to the current party. Each side approves the same single-unit exchange.
@@ -647,7 +733,7 @@ function incoming(){
 function exchangePanel(){
  let f=townFriends(),other=incoming();
  let intro='<h2>Trocas da praça</h2><p class="muted">Alfa experimental · Uma unidade de cada material. Mantenham a conexão até a confirmação. Os inventários são locais.</p><b>'+report+'</b>';
- if(!room||!f.length)return intro+item('Aguardando companhia','Os dois jogadores precisam estar na cidade e na mesma party.',btn('Party','openTab(6)'));
+ if(!room||!f.length)return intro+item('Aguardando companhia','Os dois jogadores precisam estar na cidade e na mesma party.','<small>Use a aba Party.</small>');
  if(offer)return intro+item('Oferecendo '+material(offer.out),'Recebendo '+material(offer.get)+' · Aguardando confirmação',offer.mode==='ask'?btn('Cancelar','cancelSwap()'):'…');
  if(other){let o=unpack(other.trade);return intro+item(safe(other.name)+' oferece '+material(o.out),'Você entrega 1 '+material(o.get)+'.',btn('Aceitar','acceptSwap()',!s.items[o.get]))+btn('Recusar','rejectSwap()')}
  const options=zones.map((a,i)=>'<option value="'+i+'">'+a[8]+'</option>').join('');
@@ -701,12 +787,12 @@ let net=null,room='',hosting=false,busy=false,problem='',waitID,links=new Map(),
 function partyPage(){
  const info='<p>Até quatro jogadores. Entrem na cidade para negociar ou escolham a mesma caça para se ver. Cada um caça seu alvo e guarda seus próprios ganhos. Mantenha a aba do líder aberta.</p>';
  if(busy)return '<p>Conectando…</p>'+btn('Cancelar','leave()');
- if(room)return '<div class="tag">'+(hosting?'Líder':'Convidado')+' · '+party.length+'/4</div><p>Código da party</p><h2>'+room+'</h2>'+btn('Copiar código','copyRoom()')+info+party.map(a=>item(safe(a.name)+' · Nv. '+a.lvl,(a.town?'Praça de Aurora':zones[a.area][0]+(a.run?' · Caçando':' · Pausa')))).join('')+btn(hosting?'Encerrar party':'Sair da party','leave()');
+ if(room)return '<div class="tag">'+(hosting?'Líder':'Convidado')+' · '+party.length+'/4</div><p>Código da party</p><h2>'+room+'</h2>'+btn('Copiar código','copyRoom()')+info+party.map(a=>item(safe(a.name)+' · Nv. '+a.lvl+' · HP '+a.hp+'/'+(a.mhp||90+20*a.lvl),(a.town?'Praça de Aurora':zones[a.area][0]+(a.run?' · Caçando':' · Pausa')))).join('')+btn(hosting?'Encerrar party':'Sair da party','leave()');
  return '<p class="active">'+problem+'</p>'+info+btn('Criar party','connectParty(true)')+'<hr><input id="invite" placeholder="Código da party" aria-label="Código da party" maxlength="12"> '+btn('Entrar','connectParty(false)')+'<p class="muted">Experimental · A conexão direta usa PeerJS e WebRTC. Os participantes podem ver seu IP, nome de jogo e dados da caça. Compartilhe o código com amigos de confiança. Algumas redes impedem a conexão.</p>'
 }
 function safe(v){return v.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')}
 function paintParty(){
- $('team').innerHTML=party.filter(a=>a.slot!==slot).map(a=>'<div class="mate"><b>'+safe(a.name)+'</b> · Nv. '+a.lvl+'<small>'+(a.town?'Praça':!s.town&&a.area===s.area?(a.run?'Caçando':'Pausa'):zones[a.area][0])+'</small><div class="meter"><i style="width:'+(100*a.hp/(90+20*a.lvl))+'%"></i></div></div>').join('');
+
  if(modal.open&&tab===6&&(!$('invite')||busy))panel()
 }
 async function copyRoom(){try{await navigator.clipboard.writeText(room);$('body').querySelector('button').textContent='Copiado ✓'}catch{window.prompt('Copie o código',room)}}
@@ -714,7 +800,7 @@ function leave(msg=''){
  cancelSwap();report="";$("tradeNews").hidden=true;generation++;clearTimeout(waitID);let old=net;net=null;links.clear();party=[];room='';busy=false;slot=0;hosting=false;problem=msg;old?.destroy();paintParty();if(msg)notice(msg)
 }
 function valid(a){
- return a&&token(a.visitor)&&typeof a.town==='boolean'&&typeof a.trade==='string'&&a.trade.length<120&&typeof a.no==='string'&&a.no.length<=24&&typeof a.name==='string'&&a.name.length<=14&&Object.hasOwn(weapons,a.weapon)&&typeof a.weapon==='string'&&Number.isInteger(a.area)&&!!zones[a.area]&&Number.isInteger(a.target)&&!!spawn[a.target]&&Number.isInteger(a.lvl)&&a.lvl>0&&['x','y','angle','enemy','hp','ha','pa','ea'].every(k=>Number.isFinite(a[k]))&&Math.abs(a.x)<400&&Math.abs(a.y)<400&&a.hp>=0&&a.hp<=90+20*a.lvl&&a.enemy<=zones[a.area][4]&&a.enemy>0
+ return a&&token(a.visitor)&&typeof a.town==='boolean'&&typeof a.trade==='string'&&a.trade.length<120&&typeof a.no==='string'&&a.no.length<=24&&typeof a.name==='string'&&a.name.length<=14&&Object.hasOwn(weapons,a.weapon)&&typeof a.weapon==='string'&&Number.isInteger(a.area)&&!!zones[a.area]&&Number.isInteger(a.target)&&!!spawn[a.target]&&Number.isInteger(a.lvl)&&a.lvl>0&&['x','y','angle','enemy','hp','ha','pa','ea'].every(k=>Number.isFinite(a[k]))&&Math.abs(a.x)<400&&Math.abs(a.y)<400&&a.hp>=0&&(a.mhp===undefined||Number.isFinite(a.mhp)&&a.mhp>=90+20*a.lvl&&a.mhp<=90+20*a.lvl+500)&&a.hp<=(a.mhp||90+20*a.lvl)&&a.enemy<=zones[a.area][4]&&a.enemy>0
 }
 function clean(a,id){
  const o={slot:id};for(const k of Object.keys(snapshot()))if(k!=='slot')o[k]=typeof a[k]==='object'?false:a[k];return o
