@@ -1,0 +1,15 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Idle Aurora RPG · Transferir personagem</title>
+<style>*{box-sizing:border-box}body{margin:0;display:grid;min-height:100dvh;place-items:center;color:#edf7ff;background:linear-gradient(#06193788,#071225bf),url(aurora-004.webp) center/cover;font:16px/1.55 system-ui}main{max-width:450px;margin:16px;padding:28px;border-radius:18px;background:#0e1d3afa;border:1px solid #eec577;box-shadow:0 12px 48px #0008}b,h1{color:#ffda86}b{letter-spacing:2px}h1{line-height:1.12}a,button{display:block;text-align:center;border:none;border-radius:9px;text-decoration:none;font:inherit;font-weight:700;background:#ffe19d;color:#192949;padding:12px;width:100%;margin:16px 0;cursor:pointer}a{background:#244777;color:white}small a{background:transparent;padding:0;font-weight:400}button:disabled{opacity:.45}</style>
+<main><b>✦ IDLE AURORA RPG</b><h1>Leve seu herói para o novo endereço</h1><p id="status"></p><button id="save" disabled>1 · Baixar meu save</button>
+<a href="https://idle-aurora-rpg.generouscube65.chatgpt.site" target="_blank" rel="noopener">2 · Abrir o novo jogo</a>
+<p>No novo jogo, entre em <strong>Guia → Importar save</strong> e escolha o arquivo baixado. Confira o personagem antes de confirmar.</p>
+<small>A cópia original permanece neste navegador. Use o mesmo dispositivo e perfil em que você jogava.<a href="./">Voltar à versão antiga</a></small></main>
+<script>
+try{
+const data=localStorage.getItem('idleAuroraRPG.save.v1'),s=JSON.parse(data);
+if(!s?.lvl)throw 0;
+document.querySelector('#status').textContent=s.name+' · Nv. '+s.lvl+' · '+s.gold+' ouro';
+const b=document.querySelector('#save');b.disabled=false;b.onclick=()=>{const a=document.createElement('a');a.download='Aurora-nv'+s.lvl+'.json';a.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
+}catch{document.querySelector('#status').textContent='Nenhum personagem encontrado neste navegador. Abra este link no navegador onde você jogava.'}
+</script></html>
