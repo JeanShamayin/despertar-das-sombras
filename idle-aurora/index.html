@@ -1,4 +1,4 @@
-<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Idle Aurora RPG · v0.0.10</title>
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Idle Aurora RPG · v0.0.11</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#131427;color:#fffbec;font:14px system-ui;--gold:#ffda91;--edge:#b4946980;--mint:#84efd0}#world{width:100%;height:100%;position:fixed;inset:0;image-rendering:pixelated}main{position:absolute;inset:0;pointer-events:none;background:linear-gradient(#100e2840,transparent 25%,transparent 70%,#0f0d2385)}main>*{pointer-events:auto}button,input{font:inherit;color:inherit}button{border:1px solid var(--edge);border-radius:8px;background:#343049;padding:9px;cursor:pointer;font-weight:600}button:hover:enabled{background:#4d4262;border-color:var(--gold)}button:disabled{opacity:.53;cursor:default}button:active:enabled{transform:translateY(1px)}
 .panel,dialog{background:linear-gradient(130deg,#26273ef7,#111323f5);border:1px solid #cfa878a1;border-radius:13px;box-shadow:0 5px 15px #08071750,inset 0 0 0 3px #1011239c,inset 0 0 0 4px #d8ae5c24;padding:15px;color:inherit}aside{width:246px;position:absolute;top:18px;left:18px}aside:last-of-type{left:auto;right:18px;width:263px}article+article{margin-top:9px}
@@ -179,12 +179,22 @@ body:not(.still9) .alert5:after{animation:pulse9 1.5s ease-in-out infinite}
 #body .grid6 .tile6:focus-visible{outline:2px solid white}
 @media(hover:hover){body:not(.still9) #body .grid6 .tile6:hover{filter:brightness(1.25);transform:translateY(-2px)}}
 @media(max-width:360px){#confirm10 .preview10 small{font-size:10px}.rarity10 button{font-size:9px}.actions10 button{font-size:10px}}
+#world11{width:min(460px,94vw);max-height:94dvh;overflow:auto}
+#bird11{width:100%;background:url(regioes-011.webp) right bottom/200% 300%;border-radius:9px}
+#belt11{display:flex;gap:4px;margin-top:6px}
+#belt11 button{flex:1;padding:7px 1px;font-size:12px}
+#belt11 .low11{color:#ffab99;border-color:#ec836e;opacity:1}
+.rarity10{grid-template-columns:repeat(4,minmax(0,1fr))}
+#modal:has(.tree11){width:min(540px,96vw)}
+.tree11{margin-top:9px;padding:10px;border:1px solid #597799;border-radius:9px;background:#0e2043}
+.tree11 button{padding:7px 10px}
+@media(max-width:740px){#belt11 button{font-size:10px}#arts7 .move9{margin:1px 0}#eggStatus{font-size:9px}}
 </style>
 <canvas id="world"></canvas>
 <main><div id="services" hidden></div><div class="panel" id="citySide"><button id="headOut" class="primary" onclick="openTab(2)">Ir à caça</button></div><button id="tradeNews" hidden onclick="openTab(9)">Proposta de troca · Ver</button>
 <header><h1>IDLE AURORA RPG</h1><div id="area"></div></header>
 <aside><article class="panel"><div class="row"><canvas class="portrait" id="avatar"></canvas><div><div class="tag" id="role"></div><h3 id="who"></h3><small id="gear"></small></div></div>
-<div id="meters"></div><div id="money"><hr><div class="pair"><b class="coin" id="coins"></b><small id="power"></small></div></div></article>
+<div id="meters"></div><div id="belt11"><button id="sip11" onclick="drink()"></button><button id="auto11" onclick="auto11()"></button></div><div id="money"><hr><div class="pair"><b class="coin" id="coins"></b><small id="power"></small></div></div></article>
 <article class="panel" id="buddy"><div class="row"><canvas class="portrait" id="wolf"></canvas><div><div class="tag">Companheiro</div><h3 id="pet"></h3><small id="type5">Lobo lunar</small></div></div><div id="bond"></div><button id="more" onclick="openTab(1)">Ver companheiro ›</button></article></aside>
 <aside><article class="panel"><div class="pair"><span class="tag">Caça</span><small id="state"></small></div><hr><div class="row"><canvas class="portrait" id="mob"></canvas><div><h3 id="foe"></h3><small id="info"></small></div></div><div id="target"></div><div id="wave10"></div><small id="arts7"></small><small id="eggStatus"></small><button class="primary" id="run" onclick="toggle()"></button></article>
 <article class="panel rates"><div class="pair"><span class="tag">Sessão</span><small id="clock"></small></div><div id="rates"></div><div class="optional"><hr><div class="tag">Últimos ganhos</div><div id="journal"></div></div></article></aside>
@@ -333,14 +343,14 @@ function animate9(){
  const b=battle8,cv=$('fight8');if(!b||!cv)return;
  const h=cv.getContext('2d'),t=motion9?now9:0,dt=now9-raidTime9;
  h.clearRect(0,0,600,260);
- if(caves9.naturalWidth)h.drawImage(caves9,0,b.i*caves9.height/2+3,caves9.width,caves9.height/2-6,0,0,600,260);
+ if(b.i>=2&&land11.naturalWidth)h.drawImage(land11,b.i===2?8:848,b.i===2?852:432,820,394,0,0,600,260);else if(caves9.naturalWidth)h.drawImage(caves9,0,(b.i%2)*caves9.height/2+3,caves9.width,caves9.height/2-6,0,0,600,260);
  const c=b.i?'#ff953d':'#7fefff';
  if(motion9)for(let i=0;i<35;i++)star9(h,(i*173+9*Math.sin(t+i))%600,260-(i*31+t*22)%260,1.7,c);
  let bx=461+(motion9&&!b.end&&b.round?Math.sin(dt*15)*Math.max(0,1-dt)*9:0),by=211+4*Math.sin(t*3);
  if(b.hp>0){
   const k=b.stage===2?2+b.i:(b.i+b.stage)%2,size=b.stage===2?222:152;
   halo9(h,bx,by-55,135,c,.32);ripple9(h,bx,by-3,68+5*Math.sin(t*4),c,.8);
-  if(art9.naturalWidth){let [x,y,w,hh]=[[36,95,371,309],[472,2,463,412],[10,409,414,549],[425,419,535,539]][k],dw=size*w/hh;h.drawImage(art9,x,y,w,hh,bx-dw/2,by-size+19,dw,size)}
+  if(b.i>=2&&b.stage===2){h.save();h.translate(bx,by+15);beast11(h,b.i+4,210,false);h.restore()}else if(art9.naturalWidth){let [x,y,w,hh]=[[36,95,371,309],[472,2,463,412],[10,409,414,549],[425,419,535,539]][k],dw=size*w/hh;h.drawImage(art9,x,y,w,hh,bx-dw/2,by-size+19,dw,size)}
   else{h.save();h.translate(bx,by);paintPet(h,b.stage===2?(b.i?6:8):[2,5][b.stage],size*.75,true);h.restore()}
  }
  b.crew.forEach((a,j)=>{
@@ -365,7 +375,16 @@ function line(g,pts,color,width=1){g.beginPath();pts.forEach(([x,y],i)=>i?g.line
 function pixel(g,x,y,w,h,c){g.fillStyle=c;g.fillRect(x,y,w,h)}
 const atlas=new Image(),cuts=[[26,12,361,395],[444,15,365,388],[874,11,354,395],[25,426,350,395],[426,420,402,401],[846,470,398,342],[37,907,339,307],[422,891,399,337],[831,850,413,379]];
 const faceOf=w=>w==='staff'?4:w==='bow'?3:0;
-function paint(ctx,i,height,flip=false){
+const beasts11=new Image(),land11=new Image();
+beasts11.onload=()=>{if(atlas.naturalWidth)portrait('mob',2)};
+beasts11.src='feras-011.webp';land11.src='regioes-011.webp';
+function beast11(h,i,height,flip){
+ if(!beasts11.naturalWidth)return;
+ const [x,y,w,d]=[[18,83,264,196],[334,61,228,216],[636,5,229,278],[14,343,276,217],[315,320,261,246],[602,325,290,237],[12,601,273,280],[298,603,288,276],[592,591,307,304]][i];
+ h.save();if(flip)h.scale(-1,1);const width=height*w/d;h.drawImage(beasts11,x,y,w,d,-width/2,-height,width,height);h.restore()
+}
+
+function paint(ctx,i,height,flip=false){if(i>=9)return beast11(ctx,i-9,height,!flip);
  const [x,y,w,h]=cuts[i],width=height*w/h,r=atlas.naturalWidth/1254;
  ctx.save();ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
  if(flip)ctx.scale(-1,1);
@@ -432,7 +451,7 @@ function chooseTarget(){
  target=f.aim=freeAim10(f.mask,slot)
 }
 function reset10(){
- heroCD=.65;petCD=1.15;enemyCD=1.9;travel=.72;s.enemy=zones[s.area][4];heroAnim=petAnim=enemyAnim=0;walk=false
+ heroCD=.65;petCD=1.15;enemyCD=.55;travel=.72;s.enemy=zones[s.area][4];heroAnim=petAnim=enemyAnim=0;walk=false
 }
 function switch10(){
  done10='';shared10=null;idle10=!!room;burst10=[];appear10=-2;
@@ -550,7 +569,7 @@ function approach(dt){
  return walk
 }
 function snapshot(){
- return {slot,finished:done10,resting:idle10,vote:offer||!s.town?'':ready8,force8:Math.round(atk()/weapons[s.weapon][3]*(s.classId?1.25:1.1)+petAtk()/1.6),petId:petFrame(s.activePet),town:s.town,visitor,trade:offer?[offer.id,offer.to,offer.out,offer.get,offer.mode].join("."):"",no:rejected,x:me.x,y:me.y,angle:me.angle,walk:walk&&s.run,target,enemy:s.enemy,mhp:maxHP(),hp:s.hp,lvl:s.lvl,area:s.area,name:s.name,weapon:s.weapon,job:!!s.classId,ha:heroAnim,pa:petAnim,ea:enemyAnim,run:s.run}
+ return {slot,attack11:atk(),guard11:def11(),stock11:s.potions,finished:done10,resting:idle10,vote:offer||!s.town?'':ready8,force8:Math.round(atk()/delay11()*(1+crit11()/100)*(s.classId?1.25:1.1)+petAtk()/1.6),petId:petFrame(s.activePet),town:s.town,visitor,trade:offer?[offer.id,offer.to,offer.out,offer.get,offer.mode].join("."):"",no:rejected,x:me.x,y:me.y,angle:me.angle,walk:walk&&s.run,target,enemy:s.enemy,mhp:maxHP(),hp:s.hp,lvl:s.lvl,area:s.area,name:s.name,weapon:s.weapon,job:!!s.classId,ha:heroAnim,pa:petAnim,ea:enemyAnim,run:s.run}
 }
 function caption(x,y,text,color,size=12){
  g.fillStyle=color;g.strokeStyle='#142539';g.lineWidth=3;g.font='bold '+size+'px system-ui';g.textAlign='center';g.strokeText(text,x,y);g.fillText(text,x,y)
@@ -569,7 +588,7 @@ function draw(){
    halo9(g,a.x,a.y-35,36,'#ff5046',.55*Math.sin(u*Math.PI));ripple9(g,a.x,a.y,18+20*u,'#ff7140',1-u)
   }
   if(a&&motion9)ripple9(g,x,y,27+2*Math.sin(now9*5),"#ffce80",.84);let dx=a?Math.cos(a.angle)*a.ea*54:0,dy=a?Math.sin(a.angle)*a.ea*54:0;
- layer(x-dx,y-dy,1,()=>{let mh=[48,54,72][s.area];g.save();
+ layer(x-dx,y-dy,1,()=>{let mh=[48,54,72,54,56,72,61,60,68][s.area];g.save();
  if(motion9){
  const hit=cast9.find(e=>e.idx===i&&e.kind!=='rise'&&now9-e.start>.12&&now9-e.start<.32);
  if(hit){g.translate(Math.sin((now9-hit.start)*40)*3,0);g.filter='brightness(1.55)'}
@@ -596,12 +615,68 @@ function draw(){
 }
 const KEY='idleAuroraRPG.save.v1',zones=[
  ['Vale do Alvorecer','Slime broto',1,'#48cea4',62,8,12,6,'Seiva'],
- ['Bosque da Lua','Lobo cinzento',3,'#907ab9',154,19,29,13,'Presa'],
- ['Desfiladeiro Rubro','Saqueador',6,'#bf6266',310,34,65,26,'Insígnia']];
+ ['Bosque da Lua','Lobo cinzento',3,'#907ab9',154,10,29,13,'Presa'],
+ ['Desfiladeiro Rubro','Saqueador',6,'#bf6266',310,18,65,26,'Insígnia']];
 const weapons={sword:['Espada','Espadachim',1,1],bow:['Arco','Arqueiro',.8,.74],staff:['Cajado','Mago',1.42,1.38]};
 let s={name:'Aventureiro',lvl:1,xp:0,hp:110,pl:1,px:0,area:0,weapon:'sword',classId:null,gold:0,rank:0,items:[0,0,0],wins:[0,0,0],enemy:62,run:true};
 try{Object.assign(s,JSON.parse(localStorage.getItem(KEY)))}catch{}
-const elements=['Água','Fogo','Terra','Ar','Luz','Trevas'],homes=[[0,2],[3,4],[1,5]],traits=['cura por vitória','ataque','vida máxima','crítico','EXP','dano do pet'],values8=[6,10,16,8,14,40];
+zones.push(
+ ['Costa de Nácar','Caranguejo de coral',10,'#85faff',415,27,94,33,'Coral'],
+ ['Brejo de Mirra','Sapo micélio',15,'#81ff96',640,38,126,42,'Esporo'],
+ ['Mata de Âmbar','Cervo do poente',20,'#ffcd78',920,47,175,55,'Galhada'],
+ ['Serra Boreal','Lobo glacial',30,'#99f1ff',1550,89,260,76,'Gelo eterno'],
+ ['Gruta de Ametista','Escorpião prismático',40,'#eaa0ff',2350,114,355,96,'Ametista'],
+ ['Caldeira Solar','Touro de basalto',50,'#ff854a',3200,148,470,122,'Basalto']
+);
+for(const key of ['wins','items'])while(s[key].length<zones.length)s[key].push(0);
+if(s.fields10)while(s.fields10.length<zones.length)s.fields10.push(fresh10());
+s.alloc11??=[0,0,0,0,0];s.auto11??=0;s.chest11??=[];
+if(!s.kit11){s.potions=(s.potions||0)+10;s.kit11=true}
+const points11=()=>Math.max(0,2*(s.lvl-1)-s.alloc11.reduce((n,v)=>n+v,0));
+function def11(){return 2*s.alloc11[2]+total6(3)}
+function reduce11(){return Math.min(.62,def11()/(90+def11()))}
+function speed11(){return Math.min(45,s.alloc11[3]+total6(4))}
+function delay11(){return weapons[s.weapon][3]/(1+speed11()/100)}
+function crit11(){return Math.min(85,12+s.alloc11[4]+total6(2)+bonus(3)*100)}
+function receive11(d){return Math.max(1,Math.round(d*(1-reduce11())))}
+function pointsView11(){
+ return '<div class="pair"><b>Atributos · '+points11()+' pts</b>'+btn('Redistribuir','refund11()',!s.town||!s.alloc11.some(Boolean))+'</div><p>2 pontos por nível. Redistribuição gratuita na cidade.</p>'+['Força','Vitalidade','Resistência','Agilidade','Sorte'].map((v,i)=>item(v+' · '+s.alloc11[i],['+2 ATQ base','+12 HP máximo','+2 DEF','+1% velocidade · máx. 45%','+1% crítico · máx. 85%'][i],'<div class="row">'+btn('+1','spend11('+i+',1)',points11()<1)+btn('+5','spend11('+i+',5)',points11()<5)+'</div>')).join('')
+}
+function spend11(i,n){
+ if(![1,5].includes(n)||points11()<n||s.alloc11[i]===undefined)return;
+ const hp=maxHP();s.alloc11[i]+=n;s.hp+=maxHP()-hp;refresh();panel()
+}
+function refund11(){
+ if(!s.town)return;
+ ask10('Redistribuir atributos?','Todos os pontos investidos voltam para o Herói.','Redistribuir',()=>{const ratio=s.hp/maxHP();s.alloc11.fill(0);s.hp=Math.max(1,Math.floor(ratio*maxHP()));refresh();panel()})
+}
+function auto11(){s.auto11=({0:30,30:45,45:60,60:0})[s.auto11];refresh()}
+function buy11(){if(!s.town||offer||s.gold<250)return;s.gold-=250;s.potions+=10;refresh()}
+function potHud11(){
+ $('sip11').textContent='♥ Poção × '+s.potions;$('sip11').disabled=!s.potions||s.hp>=maxHP();
+ $('sip11').className=s.potions<=3?'low11':'';
+ $('auto11').textContent=s.auto11?'Auto '+s.auto11+'%':'Manual';
+ $('auto11').className=s.auto11?'active':''
+}
+function elite11(source){
+ const world=source===4,roll=Math.random(),t=roll<(world?.18:source===3?.08:.03)?5:roll<(world?.66:source===3?.36:.2)?4:3;
+ let k=Math.floor(Math.random()*12);if(k<3)k=type7();
+ const o={id:++bag6.seq,k,z:source===2?7:8,t,r:0,base:10+(t-3)*6+Math.floor(Math.random()*4),bonus:Math.floor(Math.random()*5),value:3+Math.floor(Math.random()*4)+t-3,origin:world?'Boss Global':caves8[source]};
+ const full=bag6.items.length>=30;
+ if(full)s.chest11.push(o);else bag6.items.unshift(o);
+ bag6.news=true;return tiers6[t]+' · '+label6(o)+(full?' · Guardado no cofre':'')
+}
+function claim11(){
+ while(s.chest11.length&&bag6.items.length<30)bag6.items.unshift(s.chest11.shift());
+ refresh()
+}
+function vault11(){return s.chest11.length?item('Cofre de recompensas · '+s.chest11.length,'Libere espaço para retirar suas peças.',btn('Retirar','claim11()',bag6.items.length>=30)):''}
+function partyLine11(a){
+ const leader=party.find(x=>x.slot===0);
+ return item((a.slot===0?'♛ ':'')+safe(a.name)+' · Nv. '+a.lvl+' · HP '+a.hp+'/'+a.mhp,(a.town?'Praça de Aurora':zones[a.area][0]+(a.run?' · Caçando':' · Pausa'))+'<br>ATQ '+a.attack11+' · DEF '+a.guard11+' · '+a.stock11+' poções',a===leader&&!hosting&&!a.town&&(s.town||s.area!==a.area)?btn('Ir ao líder','hunt('+a.area+')',s.lvl<zones[a.area][2]):'')
+}
+
+const elements=['Água','Fogo','Terra','Ar','Luz','Trevas'],homes=[[0,2],[3,4],[1,5],[0,3],[2,5],[2,4],[0,4],[3,5],[1,2]],traits=['cura por vitória','ataque','vida máxima','crítico','EXP','dano do pet'],values8=[6,10,16,8,14,40];
 const combos=['Lava|Vapor','Argila|Mangue','Gelo|Névoa','Orvalho|Prisma','Abismo|Maré negra','Magma|Obsidiana','Raio|Fagulha','Sol|Fênix','Cinza|Inferno','Areia|Tempestade','Cristal|Âmbar','Ônix|Petróleo','Aurora|Arco-íris','Vendaval|Trovão','Eclipse|Crepúsculo'];
 const matrix=[];
 for(let i=0;i<6;i++)for(let j=i+1;j<6;j++)matrix.push([i,j]);
@@ -695,22 +770,22 @@ function petHud(){
  townNodes[3].classList.toggle('alert5',!!ready()||s.eggs.some(Boolean))
 }
 
-const kinds6=['Espada','Arco','Cajado','Couraça','Anel'], tiers6=['Comum','Raro','Épico','Lendário'], colors6=['#c6dcf4','#54d8ff','#dc98ff','#ffcc54'],keys6=Object.keys(weapons);
+const kinds6=['Espada','Arco','Cajado','Couraça','Anel'], tiers6=['Comum','Raro','Épico','Lendário','Místico','Exótico'], colors6=['#c6dcf4','#54d8ff','#dc98ff','#ffcc54','#48ffcd','#ff708e'],keys6=Object.keys(weapons);
 const bag6=s.armory??={items:[],slots:[null,null,null,null,null],seq:0,dry:0,dust:0,news:false};
 let pick6=0,filter6=-1,materials6=false;
 const lookup6=id=>bag6.items.find(o=>o.id===id), worn6=o=>bag6.slots[o.k]===o.id;
 function attrs6(o){
- if(!o)return [0,0,0];
- const a=[0,0,0],k=[0,0,0,1,2,1,2,0,1,1,1,0][o.k];
+ if(!o)return [0,0,0,0,0];
+ const a=[0,0,0,0,0],k=[0,0,0,1,2,1,2,0,1,1,1,0][o.k];
  a[k]=(o.base+o.r*(k===2?1:2))*[1,8,1][k];
- a[o.bonus]+=o.value*[1,6,1][o.bonus];return a
+ a[o.bonus]+=o.value*[1,6,1,2,1][o.bonus];if([3,5,8,9,10].includes(o.k))a[3]+=Math.ceil(o.base/3)+o.r;return a
 }
 function total6(j,w=s.weapon){
  return [keys6.indexOf(w),3,4,5,6,7,8,9,10,11].reduce((n,i)=>n+attrs6(lookup6(bag6.slots[i]))[j],0)
 }
-function damage6(w){return Math.round((10+3*s.lvl+4*s.rank+total6(0,w)+Math.min(30,s.seals8||0))*weapons[w][2]*(s.classId?1.25:1)*(1+bonus(1)+(s.mastered&&!s.route8?.1:0)))}
-const label6=o=>kinds6[o.k]+[' do Vale',' da Lua',' de Cinzas'][o.z]+(o.r?' +'+o.r:'');
-const stats6=a=>a.map((v,j)=>v?(v>0?'+':'')+v+[' ATQ base',' HP','% crítico'][j]:'').filter(Boolean).join(' · ')||'Sem alteração';
+function damage6(w){return Math.round((10+3*s.lvl+2*s.alloc11[0]+4*s.rank+total6(0,w)+Math.min(30,s.seals8||0))*weapons[w][2]*(s.classId?1.25:1)*(1+bonus(1)+(s.mastered&&!s.route8?.1:0)))}
+const label6=o=>kinds6[o.k]+[' do Vale',' da Lua',' de Cinzas',' da Maré',' do Brejo',' de Âmbar',' Boreal',' de Ametista',' Solar'][o.z]+(o.r?' +'+o.r:'');
+const stats6=a=>a.map((v,j)=>v?(v>0?'+':'')+v+[' ATQ base',' HP','% crítico',' DEF','% velocidade'][j]:'').filter(Boolean).join(' · ')||'Sem alteração';
 function loot6(z){
  const b=bag6;
  if(++b.dry<6&&Math.random()>.2)return;
@@ -718,7 +793,7 @@ function loot6(z){
  const roll=Math.random(),t=roll<.03?3:roll<.15?2:roll<.45?1:0;
  let k=Math.floor(Math.random()*12);
  if(!b.seq||k<3&&s.classId)k=keys6.indexOf(s.weapon);
- const o={id:++b.seq,k,z,t,r:0,base:2+z+t*2+Math.floor(Math.random()*3),bonus:Math.floor(Math.random()*3),value:1+Math.floor(Math.random()*(t+1))};
+ const o={id:++b.seq,k,z,t,r:0,base:2+z+t*2+Math.floor(Math.random()*3),bonus:Math.floor(Math.random()*5),value:1+Math.floor(Math.random()*(t+1))};
  b.news=true;
  if(b.items.length>=30){b.dust+=1+t;logs.unshift('Mochila cheia · +'+(1+t)+' pó arcano');return}
  b.items.unshift(o);logs.unshift(tiers6[t]+' · '+label6(o));
@@ -787,13 +862,13 @@ function tile6(o){
 function armory6(){
  const b=bag6,list=filtered10();
  const o=list.find(o=>o.id===pick6)||list[0];pick6=o?.id||0;
- let h=(b.items.length===30?'<b>Mochila cheia · Novos drops viram pó arcano.</b><hr>':'')+'<div class="pair"><b>Acervo · '+b.items.length+'/30</b><small>'+b.dust+' pó arcano</small></div><div class="line6">ATQ '+atk()+'　 HP máx. '+maxHP()+'　 Crítico '+(Math.min(100,12+total6(2)+bonus(3)*100))+'%</div>';
+ let h=(b.items.length===30?'<b>Mochila cheia · Novos drops viram pó arcano.</b><hr>':'')+'<div class="pair"><b>Acervo · '+b.items.length+'/30</b><small>'+b.dust+' pó arcano</small></div><div class="line6">ATQ '+atk()+'　 HP máx. '+maxHP()+'　 Crítico '+(crit11())+'%</div>';
  h+='<div class="tabs6">'+[-1,0,-2,-3].map((v,i)=>btn(['Tudo','Armas','Armadura','Acessórios'][i],'filter6='+v+';panel()',filter6===v)).join('')+'</div>';
- h+=filters10(list);
+ h+=vault11()+filters10(list);
  if(viaHero7)h+=btn('Voltar ao Herói','openTab(0)')+slot8();if(filter6===0)h+=basics7();
  if(o){
  const old=lookup6(b.slots[o.k<3?type7():o.k]),locked=o.k<3&&s.classId&&keys6[o.k]!==s.classId;
- h+='<section class="detail6" style="--tone:'+colors6[o.t]+'"><div class="row">'+tile6(o)+'<div><strong style="color:var(--tone)">'+label6(o)+'</strong><small>'+tiers6[o.t]+' · '+zones[o.z][0]+'</small>'+stats6(attrs6(o))+'</div></div><small>'+(locked?'Incompatível com sua profissão':'Comparado com '+(old?label6(old):'o espaço vazio')+' · '+stats6(attrs6(o).map((v,j)=>v-attrs6(old)[j])))+'</small><div class="row">'+btn(o.k<3?'Usar '+kinds6[o.k]:'Equipar','wear6('+o.id+')',!!locked)+(s.town?btn('Desmontar','salvage6('+o.id+')'):'')+'</div></section>'
+ h+='<section class="detail6" style="--tone:'+colors6[o.t]+'"><div class="row">'+tile6(o)+'<div><strong style="color:var(--tone)">'+label6(o)+'</strong><small>'+tiers6[o.t]+' · '+(o.origin||zones[o.z][0])+'</small>'+stats6(attrs6(o))+'</div></div><small>'+(locked?'Incompatível com sua profissão':'Comparado com '+(old?label6(old):'o espaço vazio')+' · '+stats6(attrs6(o).map((v,j)=>v-attrs6(old)[j])))+'</small><div class="row">'+btn(o.k<3?'Usar '+kinds6[o.k]:'Equipar','wear6('+o.id+')',!!locked)+(s.town?btn('Desmontar','salvage6('+o.id+')'):'')+'</div></section>'
  }else h+='<p>'+(b.items.length?'Nenhuma peça neste filtro.':'Vença monstros para encontrar seu primeiro equipamento.')+'</p>';
  return h+'<div class="grid6">'+list.map(tile6).join('')+'</div><small>Peças em uso ficam no Herói e contam no limite de 30. 20% por vitória · Peça garantida em até '+(6-b.dry)+' vitória(s). Com 30 peças, novos drops viram pó arcano. Desmonte peças na cidade.</small>'
 }
@@ -815,7 +890,7 @@ const type7=()=>keys6.indexOf(s.weapon),path7=()=>s.job8>=3?[[null,'Emboscada','
 const times7=[6,12],power7=i=>[160,230][i]+(s.mastered?40+15*(s.step8-2):0);
 function strike7(){
  const i=s.classId&&!s.cool7[1]?1:!s.cool7[0]?0:-1;
- const crit=Math.random()<(Math.min(100,12+total6(2)+bonus(3)*100))/100;
+ const crit=Math.random()<(crit11())/100;
  const n=Math.round(atk()*(crit?2:1)*(i<0?1:power7(i)/100));
  flare9(s.weapon,i<0?['#ffd883','#8affba','#76ecff'][type7()]:path7()[3],crit||i>=0);
  if(i>=0){
@@ -882,19 +957,19 @@ function hero7(){
  return '<div class="pair"><input aria-label="Nome" maxlength="14" id="nick">'+btn('Renomear','rename()')+'</div><div class="line6" id="status7">'+status7()+'</div><div class="sheet8"><div class="doll8"><canvas width="200" height="290" id="doll8"></canvas><b id="level7">'+role7()+' · Nv. '+s.lvl+'</b><small>Forja +'+s.rank+'</small></div>'+row.map((k,i)=>{
  const o=lookup6(bag6.slots[k]);
  return '<button class="slot8" style="grid-row:'+(1+Math.floor(i/2))+';grid-column:'+(i%2?3:1)+';color:'+(o?colors6[o.t]:'#aec6dd')+'" onclick="browse7('+(k<3?0:k)+')"><small>'+['Cabeça','Olhos','Rosto','Corpo','Mão direita','Mão esquerda','Costas','Pés','Acessório I','Acessório II'][i]+'</small>'+(o||k<3?badge7(k):'')+(o?label6(o):k<3?kinds6[k]+' inicial':'+')+'</button>'
- }).join('')+'</div><p>Toque em um slot para trocar ou remover a peça.</p>'+skills7()
+ }).join('')+'</div><p>Toque em um slot para trocar ou remover a peça.</p><div class="tree11">'+pointsView11()+'</div>'+skills7()
 }
 function slot8(){
  if(filter6<0)return '';const o=lookup6(bag6.slots[filter6===0?type7():filter6]);
  return o?item(label6(o),tiers6[o.t]+' · '+stats6(attrs6(o)),btn('Remover','remove7('+o.id+')')):''
 }
 
-function status7(){return 'ATQ '+atk()+'　 HP máx. '+maxHP()+'　 Crítico '+(Math.min(100,12+total6(2)+bonus(3)*100))+'%'}
+function status7(){return 'DEF '+def11()+' (−'+Math.round(100*reduce11())+'%) · '+delay11().toFixed(2)+' s/golpe<br>ATQ '+atk()+'　 HP máx. '+maxHP()+'　 Crítico '+(crit11())+'%'}
 function basics7(){return s.classId?'':'<div class="tag">Armas iniciais</div><div class="base7">'+keys6.map((w,i)=>btn(kinds6[i],'equip('+i+')',s.weapon===w&&!bag6.slots[i])).join('')+'</div>'}
 
-const current=k=>k==='cape'||k==='armor'&&s.rank>=3, maxHP=()=>Math.round((90+20*s.lvl+total6(1))*(1+bonus(2)+(s.mastered&&s.route8?.2:0))),need=()=>80*s.lvl,atk=()=>damage6(s.weapon),petAtk=()=>petDamage(s.activePet);
-let heroAnim=0,petAnim=0,enemyAnim=0,travel=0,floats=[],heroCD=.75,petCD=1.3,enemyCD=2,time=0,xp=0,gold=0,kills=0,tab=-1,logs=[],timer;
-function save(){try{localStorage.setItem(KEY,JSON.stringify(s));$('version').textContent='v0.0.10  ·  Salvo neste navegador'}catch{$('version').textContent='v0.0.10 · Salvamento indisponível'}}
+const current=k=>k==='cape'||k==='armor'&&s.rank>=3, maxHP=()=>Math.round((90+20*s.lvl+12*s.alloc11[1]+total6(1))*(1+bonus(2)+(s.mastered&&s.route8?.2:0))),need=()=>80*s.lvl,atk=()=>damage6(s.weapon),petAtk=()=>petDamage(s.activePet);
+let heroAnim=0,petAnim=0,enemyAnim=0,travel=0,floats=[],heroCD=.75,petCD=1.3,enemyCD=.55,time=0,xp=0,gold=0,kills=0,tab=-1,logs=[],timer;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(s));$('version').textContent='v0.0.11  ·  Salvo neste navegador'}catch{$('version').textContent='v0.0.11 · Salvamento indisponível'}}
 function notice(t){$('toast').textContent=t;$('toast').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('toast').hidden=true,2200)}
 function toggle(){if(s.town)return;s.run=!s.run;save();hud()}
 function pop(text,x,col,y=43){let [a,b]=spawn[target];floats.push({text,reward:y<0,x:x<0?me.x:a+x-36,col,y:x<0?me.y-100:b-y-26,t:1})}
@@ -906,7 +981,7 @@ function defeat(){
  pop('+'+exp+' EXP',35,'#a4ffbe',-44);
  if(s.xp>=need()){s.xp-=need();s.lvl++;flare9("rise","#ffdf79");s.hp=maxHP();notice('Nível '+s.lvl+' alcançado! '+(zones.find(a=>a[2]===s.lvl)?.[0]||''))}
  huntPets(i,exp);loot6(i)
- s.hp=Math.min(maxHP(),s.hp+Math.ceil(maxHP()*(.16+bonus(0))));finish10();save()
+ s.hp=Math.min(maxHP(),s.hp+Math.ceil(maxHP()*((i===0?.06:i<6?.045:.035)+bonus(0))));finish10();save()
 }
 function tick(dt){
  if(s.town||!s.run)return;elapsed+=dt;time+=dt;for(let i=0;i<2;i++)s.cool7[i]=Math.max(0,s.cool7[i]-dt);
@@ -914,10 +989,10 @@ function tick(dt){
  floats=floats.filter(f=>{f.y+=dt*(f.reward?-10:30);return(f.t-=dt)>0});
  if(next10(dt))return;if(approach(dt))return;if(travel>0){travel=Math.max(0,travel-dt);return}
  heroCD-=dt;petCD-=dt;enemyCD-=dt;
- if(heroCD<=0){heroCD+=weapons[s.weapon][3];heroAnim=.2;strike7()}
+ if(heroCD<=0){heroCD+=delay11();heroAnim=.2;strike7()}
  if(companion()&&petCD<=0&&s.enemy>0){petCD+=1.6;petAnim=.35;flare9("pet","#99fbff");s.enemy-=petAtk();pop(petAtk(),30,'#a8eeff',55)}
  if(s.enemy<=0){defeat();return}
- if(enemyCD<=0){enemyCD+=2;enemyAnim=.23;let dmg=zones[s.area][5];s.hp-=dmg;pop('−'+dmg,-24,'#ff9082',70);
+ if(enemyCD<=0){enemyCD+=2;enemyAnim=.23;let dmg=receive11(zones[s.area][5]);s.hp-=dmg;if(s.hp>0&&s.auto11&&s.hp<=maxHP()*s.auto11/100)drink();pop('−'+dmg,-24,'#ff9082',70);
  if(s.hp<=0){s.hp=maxHP();s.run=false;reset10();notice('Derrota. Vida restaurada. Retome a caça ou troque de área.');save()}}
 }
 function stat(a,b){return '<div class="stats"><span>'+a+'</span><b>'+b+'</b></div>'}
@@ -927,13 +1002,13 @@ function hud(){
  let a=zones[s.area];$('area').textContent='✦  '+a[0]+'  ✦';$('role').textContent='Nv. '+s.lvl+' · '+role7();$('who').textContent=s.name;$('gear').textContent=weapons[s.weapon][0]+' +'+s.rank;
  $('meters').innerHTML=meter('HP',s.hp,maxHP())+meter('EXP',s.xp,need(),'xp');$('coins').textContent='◉ '+fmt(s.gold)+' ouro';$('power').textContent='Ataque '+atk();
  $("dock").children[3].classList.toggle("alert5",bag6.news);petHud();
- $('foe').textContent=a[1];$('info').textContent='Nv. '+a[2]+' · '+a[8]+' 35%';$('target').innerHTML=meter('HP',s.enemy,a[4]);
+ $('foe').textContent=a[1];$('info').textContent='Nv. '+a[2]+' · '+receive11(a[5])+' dano';$('target').innerHTML=meter('HP',s.enemy,a[4]);
  $('state').className=s.run?'active':'';$('state').textContent=s.run?'● Ativa':'Ⅱ Pausada';$('run').textContent=s.run?'Ⅱ  Pausar caça':'▶  Retomar caça';
  $('clock').textContent=[Math.floor(time/3600),Math.floor(time/60)%60,Math.floor(time)%60].map(n=>('0'+n).slice(-2)).join(':');
  $('rates').innerHTML=stat('Vitórias',kills)+stat('EXP/h',time>=10?fmt(xp*3600/time):'—')+stat('Ouro/h',time>=10?fmt(gold*3600/time):'—');
  $('journal').innerHTML=logs.slice(0,2).map(v=>'<div class="stats active">'+v+'</div>').join('')||'<small>Aguardando vitória…</small>';
- $('feed').innerHTML='<b>◆ '+a[0]+'</b><br>'+ (s.area<2?'Próxima área · Nv. '+zones[s.area+1][2]:'Última área da prévia')+'<br>'+ (s.step8===5?role7():'Associação · Nv. '+ranks8[s.step8]);
- skillHud7();waveHud10();if(modal.open&&tab===0&&$("level7"))$("level7").textContent=role7()+" · Nv. "+s.lvl;if(modal.open&&tab===0&&$("status7"))$("status7").textContent=status7();townHud();if(modal.open&&tab!==0&&tab!==5&&tab!==6)panel()
+ $('feed').innerHTML='<b>◆ '+a[0]+'</b><br>'+ (s.area<zones.length-1?'Próxima área · Nv. '+zones[s.area+1][2]:'Última área da prévia')+'<br>'+ (s.step8===5?role7():'Associação · Nv. '+ranks8[s.step8]);
+ potHud11();skillHud7();waveHud10();if(modal.open&&tab===0&&$("level7"))$("level7").textContent=role7()+" · Nv. "+s.lvl;if(modal.open&&tab===0&&$("status7"))$("status7").textContent=status7();townHud();if(modal.open&&tab!==0&&tab!==5&&tab!==6)panel()
 }
 const names=['Herói','Pets','Mapa','Mochila','Cidade','Guia','Party'];
 const icons=[
@@ -963,8 +1038,8 @@ function panel(){
  $('title').textContent=tab===4?'Ferreiro':names[tab];let html='';
  if(tab===0)html=hero7();
  if(tab===1)html=collection()
- if(tab===2)html=(s.town?'<p>Escolha onde caçar.</p>':item('Cidade de Aurora','Forja, alquimia, mercado e Associação',btn('Voltar','arrive()')))+zones.map(([z,n,l,c,h,d,e,o],i)=>item(z,n+' · Nv. '+l+'<br>'+e+' EXP · '+o+' ouro<br>'+s.wins[i]+' vitórias<br>'+eggLine(i),btn(s.lvl<l?'Nv. '+l:!s.town&&s.area===i?'Atual':'Caçar','hunt('+i+')',s.lvl<l))).join('');
- if(tab===2)html+=gate8();
+ if(tab===2)html=(s.town?'<p>Escolha onde caçar.</p>':item('Cidade de Aurora','Forja, alquimia, mercado e Associação',btn('Voltar','arrive()')))+zones.map(([z,n,l,c,h,d,e,o],i)=>item(z,n+' · Nv. '+l+'<br>'+h+' HP · '+receive11(d)+' dano recebido<br>'+e+' EXP · '+o+' ouro<br>'+s.wins[i]+' vitórias<br>'+eggLine(i),btn(s.lvl<l?'Nv. '+l:!s.town&&s.area===i?'Atual':'Caçar','hunt('+i+')',s.lvl<l))).join('');
+ if(tab===2)html='<div class="pair">'+btn('Caçadas',"$('hunts11').scrollIntoView()")+btn('Dungeons',"$('raids11').scrollIntoView()")+btn('Boss Global',"$('event11').scrollIntoView()")+'</div><div id="hunts11">'+html+'</div><div id="raids11">'+gate8()+'</div><div id="event11">'+worldGate()+'</div>';
  if(tab===3)html='<b>'+fmt(s.gold)+' ouro</b>'+potionPanel()+s.items.map((n,i)=>item(zones[i][8]+' × '+n,zones[i][1]+' · 35% de chance')).join('')+(s.town?btn('Mercado','openTab(9)'):btn('Ir à cidade para vender','arrive()'));
  if(tab===3){
  bag6.news=false;
@@ -974,7 +1049,7 @@ function panel(){
  if(tab===4)html='<p>O refinamento vale para todas as armas e acrescenta 4 pontos ao ataque base a cada nível.</p>'+item(weapons[s.weapon][0]+' +'+s.rank,'Saldo de '+fmt(s.gold)+' ouro',btn('Refinar · '+(s.rank+1)*40,'forge()',s.gold<40*(s.rank+1)));
  if(tab===4)html+=smith6();
  if(tab===6)html=partyPage();
- if(tab===5)html='<div class="pair"><b>Idle Aurora RPG · v0.0.10</b>'+btn(motion9?'Reduzir efeitos':'Ativar efeitos','setMotion9(!motion9);panel()')+'</div><p>Elimine os oito monstros para renovar a área. A party divide uma onda por região. A caça solo é salva separadamente.</p><p>Na cidade, use os filtros de tipo e raridade da Mochila para desmontar uma seleção. Desmontar tudo inclui todas as peças livres.</p><p>Herói mostra dez slots. Toque em um para comparar, remover ou trocar a peça. O limite de 30 inclui as peças em uso.</p><p>Na Associação, escolha uma classe no nível 30 e uma rota no 50. Avance no 70, 90 e 110.</p><p>Cada região oferece dois elementos, com 0,1% de chance por ovo a cada vitória. Incube na cidade e treine caçando. A fusão consome dois elementos diferentes no nível 100 e gera um híbrido de nível 0.</p><p>Abra Mapa para dungeons solo ou Party para combinar uma expedição na cidade. Cada selo dá +1 ATQ base até +30.</p><p>O progresso é local. Mantenha a aba visível para caçar. Sem ganhos offline.</p>'+btn('Salvar agora','save();modal.close()');
+ if(tab===5)html='<div class="pair"><b>Idle Aurora RPG · v0.0.11</b>'+btn(motion9?'Reduzir efeitos':'Ativar efeitos','setMotion9(!motion9);panel()')+'</div><p>Herói concede 2 pontos por nível acima do primeiro. Toque em Manual para alternar o uso de poções na caça entre 30%, 45% e 60% de vida. Cada uma cura 40%. Nas dungeons, a vida da expedição é separada.</p><p>Elimine os oito monstros para renovar a área. A party divide uma onda por região. A caça solo é salva separadamente.</p><p>Na cidade, use os filtros de tipo e raridade da Mochila para desmontar uma seleção. Desmontar tudo inclui todas as peças livres.</p><p>Herói mostra dez slots. Toque em um para comparar, remover ou trocar a peça. O limite de 30 inclui as peças em uso.</p><p>Na Associação, escolha uma classe no nível 30 e uma rota no 50. Avance no 70, 90 e 110.</p><p>Cada região oferece dois elementos, com 0,1% de chance por ovo a cada vitória. Incube na cidade e treine caçando. A fusão consome dois elementos diferentes no nível 100 e gera um híbrido de nível 0.</p><p>Abra Mapa para dungeons solo ou Party para combinar uma expedição na cidade. Cada selo dá +1 ATQ base até +30.</p><p>O progresso é local. Mantenha a aba visível para caçar. Sem ganhos offline.</p>'+btn('Salvar agora','save();modal.close()');
  if(tab!==0&&previousBody===html)return;previousBody=html;$('body').innerHTML=html;
  fillMedals();if(tab===0){$('nick').value=s.name;let h=$('doll8').getContext('2d');h.translate(100,268);paint(h,faceOf(s.weapon),218)}
 }
@@ -1029,14 +1104,14 @@ function wilderness(){
  g.save();g.setTransform(1,0,0,1,0,0);g.imageSmoothingEnabled=true;
  if(wildArt.naturalWidth){
   const dw=Math.max(w,h*1.25),dh=Math.max(h,w*.44);
-  g.drawImage(wildArt,0,src,1024,504,(w-dw)/2,(h-dh)/2,dw,dh)
+  if(s.area>=3&&land11.naturalWidth){const j=s.area-3;g.drawImage(land11,840*(j%2)+10,420*Math.floor(j/2)+12,820,396,(w-dw)/2,(h-dh)/2,dw,dh)}else g.drawImage(wildArt,0,src%1536,1024,504,(w-dw)/2,(h-dh)/2,dw,dh)
  }else{g.fillStyle='#254e49';g.fillRect(0,0,w,h)}
  g.restore();
  g.save();g.translate(ox,oy);
  if(motion9)for(let j=0;j<32;j++){
   let x=Math.sin(j*287)*442+12*Math.sin(elapsed*.6+j),y=Math.cos(j*32)*256-(elapsed*12+j*6)%32;
   g.globalAlpha=.48+Math.sin(elapsed*2+j)*.33;
-  g.fillStyle=['#fff5ad','#9deffe','#ffb747'][s.area];g.fillRect(x,y,j%3+1,2)
+  g.fillStyle=['#fff5ad','#9deffe','#ffb747'][s.area%3];g.fillRect(x,y,j%3+1,2)
  }
  g.globalAlpha=1;
 }
@@ -1066,14 +1141,14 @@ function brew(useGold){
 }
 function drink(){
  if(s.potions<1||s.hp>=maxHP())return;
- s.potions--;s.hp=Math.min(maxHP(),s.hp+Math.ceil(.4*maxHP()));refresh()
+ s.potions--;if(s.potions===3||!s.potions)notice(s.potions?'Restam 3 poções.':'Sem poções! Visite o alquimista.');if(!s.town)pop('+HP',-20,'#7cffba',108);s.hp=Math.min(maxHP(),s.hp+Math.ceil(.4*maxHP()));refresh()
 }
 function potionPanel(){
  return item('Poção de vida × '+s.potions,'Recupera 40% da vida máxima. HP '+s.hp+'/'+maxHP(),btn('Usar','drink()',!s.potions||s.hp>=maxHP()))
 }
 function servicesPage(i){
  if(i===11)return guild7();
- if(i===7)return '<p>Prepare uma poção com seiva do vale ou compre uma pronta.</p>'+item('Preparar','Seiva disponível · '+s.items[0],btn('Usar 2 seivas','brew(false)',!!offer||s.items[0]<2))+item('Comprar','Saldo · '+s.gold+' ouro',btn('Pagar 25 ouro','brew(true)',!!offer||s.gold<25))+potionPanel();
+ if(i===7)return '<p>Prepare uma poção com seiva do vale ou compre uma pronta.</p>'+item('Preparar','Seiva disponível · '+s.items[0],btn('Usar 2 seivas','brew(false)',!!offer||s.items[0]<2))+item('Comprar','Saldo · '+s.gold+' ouro',btn('Pagar 25 ouro','brew(true)',!!offer||s.gold<25))+item('Pacote de 10','Estoque · '+s.potions,btn('250 ouro','buy11()',!!offer||s.gold<250))+potionPanel();
  if(i===8)return nestView()
  if(i===9)return storePanel();
  if(i===10)return places.map((n,j)=>item(n,['Refinamento de armas','Classes e evolução','Poções de vida','Incubar ovos e treinar pets','Vendas e trocas'][j],btn('Visitar','service('+j+')'))).join('')+btn('Escolher área de caça','openTab(2)')
@@ -1089,7 +1164,7 @@ const townFriends=()=>party.filter(a=>a.slot!==slot&&a.town&&token(a.visitor));
 function unpack(v){
  if(typeof v!=='string'||v.length>120)return null;
  let [id,to,out,get,mode]=v.split('.');
- if(!token(id)||!token(to)||!['ask','yes'].includes(mode)||!['0','1','2'].includes(out)||!['0','1','2'].includes(get)||out===get)return null;
+ if(!token(id)||!token(to)||!['ask','yes'].includes(mode)||!zones.map((_,i)=>String(i)).includes(out)||!zones.map((_,i)=>String(i)).includes(get)||out===get)return null;
  return {id,to,out:+out,get:+get,mode}
 }
 function incoming(){
@@ -1149,44 +1224,124 @@ function supervise(){
 }
 
 let net=null,room='',hosting=false,busy=false,problem='',waitID,links=new Map(),generation=0;
-const caves8=['Gruta da Maré','Abismo de Cinzas'],boss8=['Leviatã de Cristal','Tirano da Caldeira'];
+const worldDialog=document.createElement('dialog');worldDialog.id='world11';document.body.append(worldDialog);
+let global11=null;
+const epoch11=()=>Math.floor(Date.now()/600000);
+function worldGate(){
+ return item('Boss Global · Fênix do Eclipse','Nv. 40 · Ciclos de 10 min · 48% Místico, 18% Exótico. Uma recompensa por ciclo.',btn(s.town?'Participar':'Ir à cidade',s.town?'join11()':'arrive()',s.lvl<40||!!offer||s.epoch11===epoch11()) )+(s.epoch11===epoch11()?'<small>Recompensa resgatada neste ciclo.</small>':'')
+}
+function join11(){
+ if(!s.town||s.lvl<40||offer||battle8||global11||s.epoch11===epoch11())return;
+ ask10('Participar do Boss Global?','Sessão pública experimental entre navegadores, independente da Party. A conexão direta pode expor seu IP ao anfitrião. O primeiro jogador hospeda a luta. Se ele sair, a sessão termina. Mantenha a aba aberta.','Conectar',()=>{if(!battle8&&!offer&&s.town&&!global11&&s.epoch11!==epoch11())connect11()})
+}
+function stop11(){
+ const a=global11;global11=null;worldDialog.close();clearInterval(a?.clock);clearTimeout(a?.timeout);a?.peer?.destroy();refresh()
+}
+worldDialog.oncancel=e=>{e.preventDefault();leaveWorld11()};
+function leaveWorld11(){
+ if(global11?.host&&!global11.over)ask10('Encerrar Boss Global?','Você hospeda a batalha. Sua saída desconectará todos os participantes.','Encerrar',stop11);
+ else stop11()
+}
+function worldDraw11(a,msg){
+ if(global11!==a)return;
+ const left=Math.max(0,Math.ceil(((a.epoch+1)*600000-Date.now())/1000));
+ worldDialog.innerHTML='<div class="tag">BOSS GLOBAL · '+(a.host?'Anfitrião':'Participante')+'</div><h2>Fênix do Eclipse</h2><canvas id="bird11" width="540" height="224"></canvas>'+meter('HP global',a.hp,60000)+stat('Caçadores',a.count)+stat('Seu dano',fmt(a.mine))+stat('Fim do ciclo',Math.floor(left/60)+'m '+left%60+'s')+'<p>'+(msg||'Ataques automáticos · Mantenha a aba aberta.')+'</p>'+btn(a.over?'Voltar':'Sair','leaveWorld11()');
+ const h=$('bird11').getContext('2d');h.translate(305,219);beast11(h,8,205,false);h.translate(-212,-12);paint(h,faceOf(s.weapon),98)
+}
+function connect11(){
+ ready8='';modal.close();
+ const a=global11={epoch:epoch11(),hp:60000,count:0,mine:0,host:false,over:false,users:new Map()};
+ const key='aurora-eclipse-011-'+a.epoch,force=Math.min(3000,Math.max(1,snapshot().force8));
+ worldDialog.showModal();worldDraw11(a,'Conectando…');
+ function end(msg){if(global11!==a||a.over)return;a.over=true;clearInterval(a.clock);clearTimeout(a.timeout);worldDraw11(a,msg)}
+ function update(m){
+  if(global11!==a||a.over||![m?.hp,m.mine,m.count].every(Number.isSafeInteger)||m.hp<0||m.hp>a.hp||m.mine<0||m.mine>60000)return;
+  clearTimeout(a.timeout);Object.assign(a,{hp:m.hp,mine:m.mine,count:m.count});
+  if(!m.hp){
+   if(a.mine&&s.epoch11!==a.epoch){s.epoch11=a.epoch;s.gold+=1000;let drop=elite11(4);save();end('Vitória! +1.000 ouro · '+drop)}
+   else end('Chefe derrotado. Aguarde o próximo ciclo.')
+  }else worldDraw11(a)
+ }
+ const fail=()=>end('Conexão indisponível ou encerrada. Volte à cidade e tente novamente.');
+ a.timeout=setTimeout(fail,18000);
+ a.clock=setInterval(()=>{
+  if(epoch11()!==a.epoch)return end('Ciclo encerrado. Entre novamente para o próximo desafio.');
+  if(!a.host)return;
+  const users=[...a.users.values()].filter(x=>x.power);
+  for(const u of users){const damage=Math.min(a.hp,u.power);u.mine+=damage;a.hp-=damage}
+  for(const u of users){
+   const data={mine:u.mine,hp:a.hp,count:users.length};
+   if(!u.ch)update(data);else if(u.ch.open)u.ch.send(data)
+  }
+ },1000);
+ function peer11(client){
+  if(global11!==a||a.over)return;
+  const p=a.peer=new Peer(client?undefined:key,{debug:0});
+  const live=()=>global11===a&&a.peer===p&&!a.over;
+  p.on('error',e=>{
+   if(!live())return;
+   if(!client&&e.type==='unavailable-id'){a.peer=null;p.destroy();peer11(true)}
+   else if(!a.host||['network','server-error','socket-error'].includes(e.type))fail()
+  });
+  p.on('disconnected',()=>{if(live())fail()});
+  p.on('connection',ch=>{
+   if(client||!live())return ch.close();
+   const u={mine:0,ch,power:0};
+   ch.on('data',m=>{
+    if(u.power||!Number.isInteger(m?.power)||m.power<1||m.power>3000)return;
+    if(!live()){if(a.hp===0)ch.send({mine:0,hp:0,count:0});return}
+    u.power=m.power;a.users.set(ch,u)
+   });
+   ch.on('close',()=>a.users.delete(ch));ch.on('error',()=>a.users.delete(ch))
+  });
+  p.on('open',()=>{
+   if(!live())return;
+   if(!client){a.host=true;worldDraw11(a,'Aguardando o primeiro golpe…');a.users.set('me',{mine:0,power:force});return}
+   const ch=p.connect(key,{reliable:true,serialization:'json'});
+   ch.on('open',()=>ch.send({power:force}));ch.on('data',update);ch.on('close',fail);ch.on('error',fail)
+  })
+ }
+ peer11(false)
+}
+
+const caves8=['Gruta da Maré','Abismo de Cinzas','Fortaleza do Véu','Trono Glacial'],boss8=['Leviatã de Cristal','Tirano da Caldeira','Cavaleiro do Vazio','Hidra Boreal'];
 let ready8='',battle8=null,clock8=0;
 s.seals8??=0;
 const arena8=document.createElement('dialog');arena8.id='raid8';document.body.append(arena8);
 arena8.oncancel=e=>e.preventDefault();
 function gate8(){
- return '<hr><div class="tag">Dungeons · '+s.seals8+' selos</div><p>Três ondas com vida compartilhada. Cada selo concede +1 de ataque base até +30. Entre sozinho ou reúna até quatro jogadores na cidade pela aba Party.</p>'+caves8.map((v,i)=>item(v+' · Nv. '+[10,30][i],boss8[i]+' · '+(1+2*i)+' selo(s) e '+(200+400*i)+' ouro',room?'<small>Use Party</small>':btn('Entrar solo','start8('+i+')',s.lvl<[10,30][i]))).join('')
+ return '<hr><div class="tag">Dungeons · '+s.seals8+' selos</div><p>Três ondas com vida compartilhada. Nv. 40 · 17% Místico e 3% Exótico. Nv. 50 · 28% e 8%. Cada selo concede +1 de ataque base até +30. Entre sozinho ou reúna até quatro jogadores na cidade pela aba Party.</p>'+caves8.map((v,i)=>item(v+' · Nv. '+[10,30,40,50][i],boss8[i]+' · '+(1+2*i)+' selo(s) e '+(200+400*i)+' ouro',room?'<small>Use Party</small>':btn('Entrar solo','start8('+i+')',s.lvl<[10,30,40,50][i]))).join('')
 }
 function partyGate8(){
  if(!s.town)return '<p>Volte à cidade para entrar em dungeons.</p>';
- return '<hr><b>Dungeons · '+s.seals8+' selos</b><p>Todos devem escolher a mesma dungeon na cidade. O líder inicia quando todos estiverem prontos. Mantenha o jogo aberto.</p>'+caves8.map((v,i)=>item(v+' · Nv. '+[10,30][i],party.filter(a=>a.vote===String(i)).length+'/'+party.length+' prontos · '+(1+i*2)+' selo(s)',btn(ready8===String(i)?'Cancelar':'Pronto','vote8('+i+')',s.lvl<[10,30][i]||!!offer))).join('')+(hosting?btn('Iniciar dungeon','start8(Number(ready8))',!can8(+ready8)):'')
+ return '<hr><b>Dungeons · '+s.seals8+' selos</b><p>Todos devem escolher a mesma dungeon na cidade. O líder inicia quando todos estiverem prontos. Mantenha o jogo aberto.</p>'+caves8.map((v,i)=>item(v+' · Nv. '+[10,30,40,50][i],party.filter(a=>a.vote===String(i)).length+'/'+party.length+' prontos · '+(1+i*2)+' selo(s)',btn(ready8===String(i)?'Cancelar':'Pronto','vote8('+i+')',s.lvl<[10,30,40,50][i]||!!offer))).join('')+(hosting?btn('Iniciar dungeon','start8(Number(ready8))',!can8(+ready8)):'')
 }
 function vote8(i){ready8=ready8===String(i)?'':String(i);panel()}
-function can8(i){return hosting&&s.town&&!offer&&ready8===String(i)&&party.length===links.size+1&&party.every(a=>a.vote===String(i)&&a.town&&!a.trade&&a.lvl>=[10,30][i]&&Number.isFinite(a.force8))}
+function can8(i){return hosting&&s.town&&!offer&&ready8===String(i)&&party.length===links.size+1&&party.every(a=>a.vote===String(i)&&a.town&&!a.trade&&a.lvl>=[10,30,40,50][i]&&Number.isFinite(a.force8))}
 function start8(i){
- if(battle8||offer||busy||!caves8[i]||s.lvl<[10,30][i]||room&&!can8(i))return;
+ if(battle8||offer||busy||!caves8[i]||s.lvl<[10,30,40,50][i]||room&&!can8(i))return;
  if(!s.town)arrive();
- const crew=(room?party:[snapshot()]).map(a=>({id:a.visitor,n:a.name,w:a.weapon,h:a.mhp,m:a.mhp,p:Math.max(1,Math.min(100000,a.force8)),f:a.petId}));
+ const crew=(room?party:[snapshot()]).map(a=>({id:a.visitor,n:a.name,w:a.weapon,h:a.mhp,m:a.mhp,guard:a.guard11,p:Math.max(1,Math.min(100000,a.force8)),f:a.petId}));
  battle8={id:nonce(),i,crew,stage:0,hp:0,round:0,end:'',wait:0};
  clock8=0;next8();publish8()
 }
 function next8(){
- let b=battle8;b.hp=b.max=Math.round([440,720,1850][b.stage]*(b.i?3:1)*(1+(b.crew.length-1)*.48));b.round=0
+ let b=battle8;b.hp=b.max=Math.round([440,720,1850][b.stage]*[1,3,7,10][b.i]*(1+(b.crew.length-1)*.48));b.round=0
 }
 function publish8(){
  if(hosting)for(let e of links.values())if(e.ch.open)e.ch.send({raid:battle8});
  render8()
 }
 function receive8(b){
- if(hosting||!room||!s.town||offer||!token(b?.id)||!Number.isInteger(b.i)||!caves8[b.i]||!Array.isArray(b.crew)||b.crew.length>4||!b.crew.some(x=>x?.id===visitor)||!b.crew.every(a=>typeof a?.n==='string'&&Number.isFinite(a.h)&&Number.isFinite(a.m)&&Object.hasOwn(weapons,a.w))||![b.stage,b.hp,b.max,b.round,b.wait].every(Number.isFinite))return;
+ if(global11||hosting||!room||!s.town||offer||!token(b?.id)||!Number.isInteger(b.i)||!caves8[b.i]||!Array.isArray(b.crew)||b.crew.length>4||!b.crew.some(x=>x?.id===visitor)||!b.crew.every(a=>typeof a?.n==='string'&&Number.isFinite(a.h)&&Number.isFinite(a.m)&&Object.hasOwn(weapons,a.w))||![b.stage,b.hp,b.max,b.round,b.wait].every(Number.isFinite))return;
  if(battle8?battle8.id!==b.id||battle8.end:ready8!==String(b.i)||b.end||b.stage!==0||b.id===s.last8)return;
  battle8=b;render8()
 }
 function render8(){
  const b=battle8;ready8='';if(prompt10.open&&(b.end||!arena8.open))prompt10.close();modal.close();
  if(!arena8.open)arena8.showModal();
- if(b.end==='win'&&s.last8!==b.id){s.last8=b.id;s.seals8+=1+2*b.i;s.gold+=200+400*b.i;refresh()}
- const result=b.end==='win'?'Vitória! +'+(1+b.i*2)+' selo(s) · +'+(200+b.i*400)+' ouro':b.end==='lost'?'Derrota · Tente novamente':'Expedição interrompida';
+ if(b.end==='win'&&s.last8!==b.id){s.last8=b.id;s.seals8+=1+2*b.i;s.gold+=200+400*b.i;s.prize11=b.i>=2&&s.lvl>=[40,50][b.i-2]?elite11(b.i):'';refresh()}
+ const result=b.end==='win'?'Vitória! +'+(1+b.i*2)+' selo(s) · +'+(200+b.i*400)+' ouro'+(s.prize11?'<br><small>'+s.prize11+'</small>':''):b.end==='lost'?'Derrota · Tente novamente':'Expedição interrompida';
  arena8.innerHTML='<div class="tag">'+caves8[b.i]+' · Onda '+(b.stage+1)+'/3</div><h2>'+(b.end?result:b.stage===2?boss8[b.i]:['Sentinela','Guardião'][b.stage])+'</h2>'+meter('HP do inimigo',b.hp,b.max)+'<canvas id="fight8" width="600" height="260"></canvas>'+b.crew.map(a=>stat(safe(a.n),Math.max(0,a.h)+' / '+a.m+' HP')).join('')+(b.end?btn('Voltar à cidade','exit8()'):'<p>Combate automático · Turno '+b.round+'</p>'+btn('Abandonar','quit8()'));
  raidTime9=now9;animate9()
 }
@@ -1199,7 +1354,7 @@ function stepRaid8(){
  b.round++;
  for(let a of b.crew)if(a.h>0)b.hp=Math.max(0,b.hp-Math.round(a.p*(.9+Math.random()*.2)));
  if(!b.hp){if(b.stage===2)b.end='win';else b.wait=1}
- else if(b.round%2===0){for(let a of b.crew)a.h=Math.max(0,a.h-[14,18,27][b.stage]*(b.i?3:1));if(b.crew.every(a=>!a.h))b.end='lost'}
+ else if(b.round%2===0){for(let a of b.crew)a.h=Math.max(0,a.h-Math.ceil([14,18,27][b.stage]*[1,3,4,5][b.i]*Math.max(.38,90/(90+a.guard))));if(b.crew.every(a=>!a.h))b.end='lost'}
  publish8()
 }
 setInterval(stepRaid8,1000);
@@ -1207,7 +1362,7 @@ setInterval(stepRaid8,1000);
 function partyPage(){
  const info='<p>Até quatro jogadores. Entrem na cidade para negociar ou escolham a mesma caça para se ver. Cada um caça seu alvo e guarda seus próprios ganhos. Mantenha a aba do líder aberta.</p>';
  if(busy)return '<p>Conectando…</p>'+btn('Cancelar','leave()');
- if(room)return '<div class="tag">'+(hosting?'Líder':'Convidado')+' · '+party.length+'/4</div><p>Código da party</p><h2>'+room+'</h2>'+btn('Copiar código','copyRoom()')+info+party.map(a=>item(safe(a.name)+' · Nv. '+a.lvl+' · HP '+a.hp+'/'+(a.mhp||90+20*a.lvl),(a.town?'Praça de Aurora':zones[a.area][0]+(a.run?' · Caçando':' · Pausa')))).join('')+btn(hosting?'Encerrar party':'Sair da party','leave()')+partyGate8();
+ if(room)return '<div class="tag">'+(hosting?'Líder':'Convidado')+' · '+party.length+'/4</div><p>Código da party</p><h2>'+room+'</h2>'+btn('Copiar código','copyRoom()')+info+party.map(partyLine11).join('')+btn(hosting?'Encerrar party':'Sair da party','leave()')+partyGate8();
  return '<p class="active">'+problem+'</p>'+info+btn('Criar party','connectParty(true)')+'<hr><input id="invite" placeholder="Código da party" aria-label="Código da party" maxlength="12"> '+btn('Entrar','connectParty(false)')+'<p class="muted">Experimental · A conexão direta usa PeerJS e WebRTC. Os participantes podem ver seu IP, nome de jogo e dados da caça. Compartilhe o código com amigos de confiança. Algumas redes impedem a conexão.</p>'
 }
 function safe(v){return v.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')}
@@ -1220,7 +1375,7 @@ function leave(msg=''){let was10=!!room;ready8='';if(battle8&&room)exit8();
  cancelSwap();report="";$("tradeNews").hidden=true;generation++;clearTimeout(waitID);let old=net;net=null;links.clear();party=[];room='';busy=false;slot=0;hosting=false;boards10=[];if(was10)switch10();problem=msg;old?.destroy();paintParty();if(msg)notice(msg)
 }
 function valid(a){
- return a&&token(a.visitor)&&typeof a.town==='boolean'&&typeof a.trade==='string'&&a.trade.length<120&&typeof a.no==='string'&&a.no.length<=24&&typeof a.name==='string'&&a.name.length<=14&&Object.hasOwn(weapons,a.weapon)&&typeof a.weapon==='string'&&Number.isInteger(a.area)&&!!zones[a.area]&&Number.isInteger(a.target)&&!!spawn[a.target]&&Number.isInteger(a.lvl)&&a.lvl>0&&['x','y','angle','enemy','hp','ha','pa','ea'].every(k=>Number.isFinite(a[k]))&&Math.abs(a.x)<400&&Math.abs(a.y)<400&&a.hp>=0&&(a.mhp===undefined||Number.isFinite(a.mhp)&&a.mhp>=90+20*a.lvl&&a.mhp<=(90+20*a.lvl+2500)*1.5)&&a.hp<=(a.mhp||90+20*a.lvl)&&a.enemy<=zones[a.area][4]&&a.enemy>0
+ return a&&[a.attack11,a.guard11,a.stock11].every(x=>Number.isSafeInteger(x)&&x>=0)&&token(a.visitor)&&typeof a.town==='boolean'&&typeof a.trade==='string'&&a.trade.length<120&&typeof a.no==='string'&&a.no.length<=24&&typeof a.name==='string'&&a.name.length<=14&&Object.hasOwn(weapons,a.weapon)&&typeof a.weapon==='string'&&Number.isInteger(a.area)&&!!zones[a.area]&&Number.isInteger(a.target)&&!!spawn[a.target]&&Number.isInteger(a.lvl)&&a.lvl>0&&['x','y','angle','enemy','hp','ha','pa','ea'].every(k=>Number.isFinite(a[k]))&&Math.abs(a.x)<400&&Math.abs(a.y)<400&&a.hp>=0&&(a.mhp===undefined||Number.isFinite(a.mhp)&&a.mhp>=90+20*a.lvl&&a.mhp<=(90+44*a.lvl+4500)*1.5)&&a.hp<=(a.mhp||90+20*a.lvl)&&a.enemy<=zones[a.area][4]&&a.enemy>0
 }
 function clean(a,id){
  const o={slot:id};for(const k of Object.keys(snapshot()))if(k!=='slot')o[k]=typeof a[k]==='object'?false:a[k];return o
@@ -1233,7 +1388,7 @@ async function connectParty(host){
  waitID=setTimeout(fail,20000);
  try{
  if(session!==generation)return;
- const key='idle-aurora-010-'+code;
+ const key='idle-aurora-011-'+code;
  const peer=net=new Peer(host?key:undefined,{debug:0});
  peer.on('error',e=>{if(!host||!room||['network','server-error','socket-error'].includes(e.type))fail()});
  peer.on('disconnected',()=>fail('Conexão encerrada. Crie ou entre na party novamente.'));
