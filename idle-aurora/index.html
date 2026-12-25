@@ -1,4 +1,4 @@
-<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Idle Aurora RPG · v0.0.11</title>
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Idle Aurora RPG · v0.0.12</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#131427;color:#fffbec;font:14px system-ui;--gold:#ffda91;--edge:#b4946980;--mint:#84efd0}#world{width:100%;height:100%;position:fixed;inset:0;image-rendering:pixelated}main{position:absolute;inset:0;pointer-events:none;background:linear-gradient(#100e2840,transparent 25%,transparent 70%,#0f0d2385)}main>*{pointer-events:auto}button,input{font:inherit;color:inherit}button{border:1px solid var(--edge);border-radius:8px;background:#343049;padding:9px;cursor:pointer;font-weight:600}button:hover:enabled{background:#4d4262;border-color:var(--gold)}button:disabled{opacity:.53;cursor:default}button:active:enabled{transform:translateY(1px)}
 .panel,dialog{background:linear-gradient(130deg,#26273ef7,#111323f5);border:1px solid #cfa878a1;border-radius:13px;box-shadow:0 5px 15px #08071750,inset 0 0 0 3px #1011239c,inset 0 0 0 4px #d8ae5c24;padding:15px;color:inherit}aside{width:246px;position:absolute;top:18px;left:18px}aside:last-of-type{left:auto;right:18px;width:263px}article+article{margin-top:9px}
@@ -189,6 +189,17 @@ body:not(.still9) .alert5:after{animation:pulse9 1.5s ease-in-out infinite}
 .tree11{margin-top:9px;padding:10px;border:1px solid #597799;border-radius:9px;background:#0e2043}
 .tree11 button{padding:7px 10px}
 @media(max-width:740px){#belt11 button{font-size:10px}#arts7 .move9{margin:1px 0}#eggStatus{font-size:9px}}
+</style><style>
+#modal:before{inset:0}
+.store12{background:linear-gradient(116deg,#101f40,#182f54);border:1px solid #46608a;border-radius:10px;padding:10px 13px;color:#ffe0a0}
+.store12 span,.store12 small{font-size:12px;color:#d3e3ff}
+.meter12{height:6px;margin:8px 0 6px;border-radius:5px;background:#07142e;overflow:hidden}
+.meter12 i{display:block;height:100%;background:linear-gradient(90deg,#3bafff,#79f3d0)}
+#body .store12 button{font-size:12px;padding:5px 9px;color:#ffdb90;background:#263c60;border-color:#8b795f}
+#body .detail6{background:linear-gradient(115deg,color-mix(in srgb,var(--tone) 12%,#091733),#0b1835 72%);border-color:color-mix(in srgb,var(--tone) 65%,#122745);box-shadow:inset 3px 0 var(--tone)}
+#body .grid6 .tile6{padding:6%;background:radial-gradient(ellipse at bottom,color-mix(in srgb,var(--tone) 45%,#122043),#091936 88%);box-shadow:inset 0 0 6px #030d21}
+#body .grid6 .tile6.sel6{box-shadow:inset 0 0 0 2px #fff3c4,0 0 9px #ffda8744}
+.return12 button{width:100%;margin:8px 0}
 </style>
 <canvas id="world"></canvas>
 <main><div id="services" hidden></div><div class="panel" id="citySide"><button id="headOut" class="primary" onclick="openTab(2)">Ir à caça</button></div><button id="tradeNews" hidden onclick="openTab(9)">Proposta de troca · Ver</button>
@@ -662,15 +673,15 @@ function elite11(source){
  const world=source===4,roll=Math.random(),t=roll<(world?.18:source===3?.08:.03)?5:roll<(world?.66:source===3?.36:.2)?4:3;
  let k=Math.floor(Math.random()*12);if(k<3)k=type7();
  const o={id:(bag6.seq=Math.max(bag6.seq,...bag6.items.map(o=>o.id),...s.chest11.map(o=>o.id))+1),k,z:source===2?7:8,t,r:0,base:10+(t-3)*6+Math.floor(Math.random()*4),bonus:Math.floor(Math.random()*5),value:3+Math.floor(Math.random()*4)+t-3,origin:world?'Boss Global':caves8[source]};
- const full=bag6.items.length>=30;
+ const full=free10().length>=30;
  if(full)s.chest11.push(o);else bag6.items.unshift(o);
  bag6.news=true;return tiers6[t]+' · '+label6(o)+(full?' · Guardado no cofre':'')
 }
 function claim11(){
- while(s.chest11.length&&bag6.items.length<30)bag6.items.unshift(s.chest11.shift());
+ while(s.chest11.length&&free10().length<30)bag6.items.unshift(s.chest11.shift());
  refresh()
 }
-function vault11(){return s.chest11.length?item('Cofre de recompensas · '+s.chest11.length,'Libere espaço para retirar suas peças.',btn('Retirar','claim11()',bag6.items.length>=30)):''}
+function vault11(){return s.chest11.length?item('Cofre de recompensas · '+s.chest11.length,'Libere espaço para retirar suas peças.',btn('Retirar','claim11()',free10().length>=30)):''}
 function partyLine11(a){
  const leader=party.find(x=>x.slot===0);
  return item((a.slot===0?'♛ ':'')+safe(a.name)+' · Nv. '+a.lvl+' · HP '+a.hp+'/'+a.mhp,(a.town?'Praça de Aurora':zones[a.area][0]+(a.run?' · Caçando':' · Pausa'))+'<br>ATQ '+a.attack11+' · DEF '+a.guard11+' · '+a.stock11+' poções',a===leader&&!hosting&&!a.town&&(s.town||s.area!==a.area)?btn('Ir ao líder','hunt('+a.area+')',s.lvl<zones[a.area][2]):'')
@@ -772,7 +783,25 @@ function petHud(){
 
 const kinds6=['Espada','Arco','Cajado','Couraça','Anel'], tiers6=['Comum','Raro','Épico','Lendário','Místico','Exótico'], colors6=['#c6dcf4','#54d8ff','#dc98ff','#ffcc54','#48ffcd','#ff708e'],keys6=Object.keys(weapons);
 const bag6=s.armory??={items:[],slots:[null,null,null,null,null],seq:0,dry:0,dust:0,news:false};
-bag6.seq=Math.max(bag6.seq,...bag6.items.map(o=>o.id),...s.chest11.map(o=>o.id));
+bag6.slots??=[];
+const all12=bag6.items.concat(s.chest11),ids12=new Set(),equipped12=new Map();
+bag6.seq=Math.max(0,...[bag6.seq,...all12.map(o=>o.id)].map(Number).filter(n=>Number.isSafeInteger(n)&&n<1e12));
+bag6.slots.forEach((id,k)=>{if(id!=null)equipped12.set(k,bag6.items.find(o=>o.k===k&&Number(o.id)===Number(id)))});
+for(const o of all12){
+ const id=Number(o.id);
+ o.id=Number.isSafeInteger(id)&&id>0&&id<1e12&&!ids12.has(id)?id:++bag6.seq;
+ ids12.add(o.id)
+}
+bag6.slots=Array.from({length:12},(_,k)=>equipped12.get(k)?.id??null);
+let used12=[];
+function capacity12(){
+ let loose=free10();
+ while(loose.length>30){
+ const item=loose.find(o=>used12.includes(o.id))||loose.at(-1);
+ bag6.items.splice(bag6.items.indexOf(item),1);s.chest11.push(item);loose=free10()
+ }
+ used12=bag6.slots.filter(Boolean)
+}
 let pick6=0,filter6=-1,materials6=false;
 const lookup6=id=>bag6.items.find(o=>o.id===id), worn6=o=>bag6.slots[o.k]===o.id;
 function attrs6(o){
@@ -796,7 +825,7 @@ function loot6(z){
  if(!b.seq||k<3&&s.classId)k=keys6.indexOf(s.weapon);
  const o={id:++b.seq,k,z,t,r:0,base:2+z+t*2+Math.floor(Math.random()*3),bonus:Math.floor(Math.random()*5),value:1+Math.floor(Math.random()*(t+1))};
  b.news=true;
- if(b.items.length>=30){b.dust+=1+t;logs.unshift('Mochila cheia · +'+(1+t)+' pó arcano');return}
+ if(free10().length>=30){b.dust+=1+t;logs.unshift('Mochila cheia · +'+(1+t)+' pó arcano');return}
  b.items.unshift(o);logs.unshift(tiers6[t]+' · '+label6(o));
  pop('◆ '+kinds6[k],46,colors6[t],-68)
 }
@@ -826,7 +855,7 @@ function filters10(list){
  return '<button style="--ink:'+(colors6[j-1]||'#ffdd97')+'" aria-pressed="'+(rarity10===j-1)+'" onclick="rarity10='+(j-1)+';receipt10=\'\';panel()">'+t+'<span>'+n+'</span></button>'
  }).join('');
  let action='';
- if(s.town)action='<div class="actions10">'+btn('Desmontar seleção ('+list.length+')','salvage6("filter")'.replaceAll('"',"'"),!list.length||filter6===-1&&rarity10===-1)+btn('Desmontar tudo ('+free10().length+')',"salvage6('all')",!free10().length)+'</div>';
+ if(s.town)action='<div class="actions10">'+btn('Desmontar seleção ('+list.length+')','salvage6("filter")'.replaceAll('"',"'"),!list.length||filter6===-1&&rarity10===-1)+btn('Desmontar tudo ('+free10().length+')',"salvage6('all')",!free10().length)+'</div>';else if(free10().length)action='<div class="return12">'+btn('Voltar à cidade para desmontar','arrive();openTab(3)')+'</div>';
  return '<div class="rarity10">'+options+'</div>'+action+(receipt10?'<div class="receipt10">✦ '+receipt10+'</div>':'')
 }
 function salvage6(id){
@@ -858,27 +887,28 @@ const art6=[
  '<circle cx="16" cy="19" r="9" fill="none" stroke="#ffcb56" stroke-width="5"/><path fill="#fff6af" d="M5 7L10 2H22L27 7 16 18Z"/><path fill="#21d6cb" d="M8 7L12 4H21L24 7 16 15Z"/><path fill="#fff" d="M10 7L14 4H18L14 8Z"/>'
 ];
 function tile6(o){
- return '<button title="'+label6(o)+' · '+tiers6[o.t]+'" style="--tone:'+colors6[o.t]+'" class="tile6 '+(pick6===o.id?'sel6':'')+'" onclick="pick6='+o.id+';panel()"><svg viewBox="0 0 32 32">'+art6[o.k]+'</svg>'+(worn6(o)?'<i>✓</i>':'')+(o.r?'<span>+'+o.r+'</span>':'')+'</button>'
+ return '<button title="'+label6(o)+' · '+tiers6[o.t]+'" style="--tone:'+colors6[o.t]+'" class="tile6 '+(pick6===o.id?'sel6':'')+'" onclick="pick6='+o.id+';panel()">'+badge7(o.k)+''+(worn6(o)?'<i>✓</i>':'')+(o.r?'<span>+'+o.r+'</span>':'')+'</button>'
 }
 function armory6(){
  const b=bag6,list=filtered10();
  const o=list.find(o=>o.id===pick6)||list[0];pick6=o?.id||0;
- let h=(b.items.length===30?'<b>Mochila cheia · Novos drops viram pó arcano.</b><hr>':'')+'<div class="pair"><b>Acervo · '+b.items.length+'/30</b><small>'+b.dust+' pó arcano</small></div><div class="line6">ATQ '+atk()+'　 HP máx. '+maxHP()+'　 Crítico '+(crit11())+'%</div>';
+ const count=free10().length;
+ let h='<div class="store12"><div class="pair"><b>Mochila · '+count+'/30</b><small>✦ '+b.dust+' pó arcano</small></div><div class="meter12"><i style="width:'+count/30*100+'%"></i></div><div class="pair"><span>'+(count===30?'Cheia · drops comuns viram pó':(30-count)+' espaços livres')+'</span><button onclick="openTab(0)">Em uso · '+(b.items.length-count)+' ›</button></div></div><div class="line6">ATQ '+atk()+'　 HP máx. '+maxHP()+'　 Crítico '+crit11()+'%</div>';
  h+='<div class="tabs6">'+[-1,0,-2,-3].map((v,i)=>btn(['Tudo','Armas','Armadura','Acessórios'][i],'filter6='+v+';panel()',filter6===v)).join('')+'</div>';
  h+=vault11()+filters10(list);
  if(viaHero7)h+=btn('Voltar ao Herói','openTab(0)')+slot8();if(filter6===0)h+=basics7();
  if(o){
  const old=lookup6(b.slots[o.k<3?type7():o.k]),locked=o.k<3&&s.classId&&keys6[o.k]!==s.classId;
  h+='<section class="detail6" style="--tone:'+colors6[o.t]+'"><div class="row">'+tile6(o)+'<div><strong style="color:var(--tone)">'+label6(o)+'</strong><small>'+tiers6[o.t]+' · '+(o.origin||zones[o.z][0])+'</small>'+stats6(attrs6(o))+'</div></div><small>'+(locked?'Incompatível com sua profissão':'Comparado com '+(old?label6(old):'o espaço vazio')+' · '+stats6(attrs6(o).map((v,j)=>v-attrs6(old)[j])))+'</small><div class="row">'+btn(o.k<3?'Usar '+kinds6[o.k]:'Equipar','wear6('+o.id+')',!!locked)+(s.town?btn('Desmontar','salvage6('+o.id+')'):'')+'</div></section>'
- }else h+='<p>'+(b.items.length?'Nenhuma peça neste filtro.':'Vença monstros para encontrar seu primeiro equipamento.')+'</p>';
- return h+'<div class="grid6">'+list.map(tile6).join('')+'</div><small>Peças em uso ficam no Herói e contam no limite de 30. 20% por vitória · Peça garantida em até '+(6-b.dry)+' vitória(s). Com 30 peças, novos drops viram pó arcano. Desmonte peças na cidade.</small>'
+ }else h+='<p>'+(count?'Nenhuma peça neste filtro.':'Mochila vazia. Veja suas peças em uso no Herói.')+'</p>';
+ return h+'<div class="grid6">'+list.map(tile6).join('')+'</div><small>Equipamentos em uso ficam no Herói e não ocupam espaço. 20% por vitória · Peça garantida em até '+(6-b.dry)+' vitória(s). Com a mochila cheia, peças de caça viram pó. Recompensas especiais e peças removidas vão para o cofre.</small>'
 }
 function smith6(){
  return '<hr><div class="tag">Peças equipadas · '+bag6.dust+' pó arcano</div><p>Refine até +5 sem risco. A primeira melhoria de cada peça custa apenas ouro.</p>'+bag6.slots.map(lookup6).filter(Boolean).map(o=>item(label6(o),tiers6[o.t]+' · '+stats6(attrs6(o))+(o.r<5?'<br>Ganho · '+stats6(attrs6({...o,r:o.r+1}).map((v,i)=>v-attrs6(o)[i])):''),btn(o.r===5?'Máximo':cost6(o)+' ouro + '+o.r+' pó','refine6('+o.id+')',o.r===5||s.gold<cost6(o)||bag6.dust<o.r))).join('')+btn('Abrir equipamentos','materials6=false;openTab(3)')
 }
 
 // One active weapon. Older saves kept the other two types on standby.
-keys6.forEach((w,i)=>{if(w!==s.weapon)bag6.slots[i]=null});
+keys6.forEach((w,i)=>{if(w!==s.weapon)bag6.slots[i]=null});capacity12();
 s.mastered??=false;
 s.cool7??=[0,0];
 const paths7=[
@@ -913,7 +943,7 @@ function swap7(i){
  if(i!==type7())bag6.slots[type7()]=null;
  s.weapon=keys6[i];s.hp=Math.min(s.hp,maxHP())
 }
-function badge7(i){return '<svg viewBox="0 0 32 32" aria-hidden="true">'+art6[i]+'</svg>'}
+function badge7(i){return '<svg viewBox="'+(240*(i%4))+' '+(240*Math.floor(i/4))+' 240 240" aria-hidden="true" overflow="hidden"><image href="equipamentos-012.webp" width="960" height="720"/></svg>'}
 function browse7(k){
  materials6=false;pick6=0;filter6=k;openTab(3)
 }
@@ -970,7 +1000,7 @@ function basics7(){return s.classId?'':'<div class="tag">Armas iniciais</div><di
 
 const current=k=>k==='cape'||k==='armor'&&s.rank>=3, maxHP=()=>Math.round((90+20*s.lvl+12*s.alloc11[1]+total6(1))*(1+bonus(2)+(s.mastered&&s.route8?.2:0))),need=()=>80*s.lvl,atk=()=>damage6(s.weapon),petAtk=()=>petDamage(s.activePet);
 let heroAnim=0,petAnim=0,enemyAnim=0,travel=0,floats=[],heroCD=.75,petCD=1.3,enemyCD=.55,time=0,xp=0,gold=0,kills=0,tab=-1,logs=[],timer;
-function save(){try{localStorage.setItem(KEY,JSON.stringify(s));$('version').textContent='v0.0.11  ·  Salvo neste navegador'}catch{$('version').textContent='v0.0.11 · Salvamento indisponível'}}
+function save(){try{capacity12();localStorage.setItem(KEY,JSON.stringify(s));$('version').textContent='v0.0.12  ·  Salvo neste navegador'}catch{$('version').textContent='v0.0.12 · Salvamento indisponível'}}
 function notice(t){$('toast').textContent=t;$('toast').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('toast').hidden=true,2200)}
 function toggle(){if(s.town)return;s.run=!s.run;save();hud()}
 function pop(text,x,col,y=43){let [a,b]=spawn[target];floats.push({text,reward:y<0,x:x<0?me.x:a+x-36,col,y:x<0?me.y-100:b-y-26,t:1})}
@@ -1050,7 +1080,7 @@ function panel(){
  if(tab===4)html='<p>O refinamento vale para todas as armas e acrescenta 4 pontos ao ataque base a cada nível.</p>'+item(weapons[s.weapon][0]+' +'+s.rank,'Saldo de '+fmt(s.gold)+' ouro',btn('Refinar · '+(s.rank+1)*40,'forge()',s.gold<40*(s.rank+1)));
  if(tab===4)html+=smith6();
  if(tab===6)html=partyPage();
- if(tab===5)html='<div class="pair"><b>Idle Aurora RPG · v0.0.11</b>'+btn(motion9?'Reduzir efeitos':'Ativar efeitos','setMotion9(!motion9);panel()')+'</div><p>Herói concede 2 pontos por nível acima do primeiro. Toque em Manual para alternar o uso de poções na caça entre 30%, 45% e 60% de vida. Cada uma cura 40%. Nas dungeons, a vida da expedição é separada.</p><p>Elimine os oito monstros para renovar a área. A party divide uma onda por região. A caça solo é salva separadamente.</p><p>Na cidade, use os filtros de tipo e raridade da Mochila para desmontar uma seleção. Desmontar tudo inclui todas as peças livres.</p><p>Herói mostra dez slots. Toque em um para comparar, remover ou trocar a peça. O limite de 30 inclui as peças em uso.</p><p>Na Associação, escolha uma classe no nível 30 e uma rota no 50. Avance no 70, 90 e 110.</p><p>Cada região oferece dois elementos, com 0,1% de chance por ovo a cada vitória. Incube na cidade e treine caçando. A fusão consome dois elementos diferentes no nível 100 e gera um híbrido de nível 0.</p><p>Abra Mapa para dungeons solo ou Party para combinar uma expedição na cidade. Cada selo dá +1 ATQ base até +30.</p><p>O progresso é local. Mantenha a aba visível para caçar. Sem ganhos offline.</p>'+btn('Salvar agora','save();modal.close()');
+ if(tab===5)html='<div class="pair"><b>Idle Aurora RPG · v0.0.12</b>'+btn(motion9?'Reduzir efeitos':'Ativar efeitos','setMotion9(!motion9);panel()')+'</div><p>Herói concede 2 pontos por nível acima do primeiro. Toque em Manual para alternar o uso de poções na caça entre 30%, 45% e 60% de vida. Cada uma cura 40%. Nas dungeons, a vida da expedição é separada.</p><p>Elimine os oito monstros para renovar a área. A party divide uma onda por região. A caça solo é salva separadamente.</p><p>Na cidade, use os filtros de tipo e raridade da Mochila para desmontar uma seleção. Desmontar tudo inclui todas as peças livres.</p><p>Herói mostra dez slots. Toque em um para comparar, remover ou trocar a peça. As 30 vagas são só para peças guardadas.</p><p>Na Associação, escolha uma classe no nível 30 e uma rota no 50. Avance no 70, 90 e 110.</p><p>Cada região oferece dois elementos, com 0,1% de chance por ovo a cada vitória. Incube na cidade e treine caçando. A fusão consome dois elementos diferentes no nível 100 e gera um híbrido de nível 0.</p><p>Abra Mapa para dungeons solo ou Party para combinar uma expedição na cidade. Cada selo dá +1 ATQ base até +30.</p><p>O progresso é local. Mantenha a aba visível para caçar. Sem ganhos offline.</p>'+btn('Salvar agora','save();modal.close()');
  if(tab!==0&&previousBody===html)return;previousBody=html;$('body').innerHTML=html;
  fillMedals();if(tab===0){$('nick').value=s.name;let h=$('doll8').getContext('2d');h.translate(100,268);paint(h,faceOf(s.weapon),218)}
 }
