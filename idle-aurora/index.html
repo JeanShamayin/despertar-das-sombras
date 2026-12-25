@@ -661,7 +661,7 @@ function potHud11(){
 function elite11(source){
  const world=source===4,roll=Math.random(),t=roll<(world?.18:source===3?.08:.03)?5:roll<(world?.66:source===3?.36:.2)?4:3;
  let k=Math.floor(Math.random()*12);if(k<3)k=type7();
- const o={id:++bag6.seq,k,z:source===2?7:8,t,r:0,base:10+(t-3)*6+Math.floor(Math.random()*4),bonus:Math.floor(Math.random()*5),value:3+Math.floor(Math.random()*4)+t-3,origin:world?'Boss Global':caves8[source]};
+ const o={id:(bag6.seq=Math.max(bag6.seq,...bag6.items.map(o=>o.id),...s.chest11.map(o=>o.id))+1),k,z:source===2?7:8,t,r:0,base:10+(t-3)*6+Math.floor(Math.random()*4),bonus:Math.floor(Math.random()*5),value:3+Math.floor(Math.random()*4)+t-3,origin:world?'Boss Global':caves8[source]};
  const full=bag6.items.length>=30;
  if(full)s.chest11.push(o);else bag6.items.unshift(o);
  bag6.news=true;return tiers6[t]+' · '+label6(o)+(full?' · Guardado no cofre':'')
@@ -772,6 +772,7 @@ function petHud(){
 
 const kinds6=['Espada','Arco','Cajado','Couraça','Anel'], tiers6=['Comum','Raro','Épico','Lendário','Místico','Exótico'], colors6=['#c6dcf4','#54d8ff','#dc98ff','#ffcc54','#48ffcd','#ff708e'],keys6=Object.keys(weapons);
 const bag6=s.armory??={items:[],slots:[null,null,null,null,null],seq:0,dry:0,dust:0,news:false};
+bag6.seq=Math.max(bag6.seq,...bag6.items.map(o=>o.id),...s.chest11.map(o=>o.id));
 let pick6=0,filter6=-1,materials6=false;
 const lookup6=id=>bag6.items.find(o=>o.id===id), worn6=o=>bag6.slots[o.k]===o.id;
 function attrs6(o){
@@ -1027,7 +1028,7 @@ let previousBody='';const modal=$('modal');
 function btn(t,fn,d=false){return '<button '+(d?'disabled':'')+' onclick="'+fn+'">'+t+'</button>'}
 function item(t,sub,action=''){return '<div class="item pair"><div>'+t+'<small>'+sub+'</small></div>'+action+'</div>'}
 let viaHero7=false;function openTab(i){viaHero7=i===3&&modal.open&&tab===0;if(i===3){receipt10='';rarity10=-1;if(!viaHero7)filter6=-1;}if(i===3){bag6.news=false;save()}if(i!==tab)modal.scrollTop=0;if(i===4&&!s.town){arrive();return}tab=i;panel();if(!modal.open)modal.showModal()}
-function refresh(){save();portrait('avatar',0);portrait('wolf',1);portrait('mob',2);hud()}
+function refresh(){s.hp=Math.min(s.hp,maxHP());save();portrait('avatar',0);portrait('wolf',1);portrait('mob',2);hud()}
 function rename(){s.name=$('nick').value.trim().slice(0,14)||s.name;modal.close();refresh()}
 function equip(i){if(s.classId)return;swap7(i);bag6.slots[i]=null;refresh();if(viaHero7)openTab(0);else panel()}
 
